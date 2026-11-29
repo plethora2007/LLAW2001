@@ -307,6 +307,9 @@
                     <option value="notRatedOrAgain">Not Rated / Again</option>
                     <option value="good">Good</option>
                 </select>
+                <select id="flashcardTagFilter" onchange="setFlashcardTagFilter(this.value)" aria-label="Filter flash cards by tag" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-700 focus:outline-none focus:border-navy-800">
+                    <option value="">All Tags</option>
+                </select>
                 <div class="flex gap-2">
                     <button onclick="showPage('bank')" class="flex flex-1 items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition sm:flex-none">
                         <i data-lucide="library" class="w-4 h-4"></i>
@@ -1188,6 +1191,7 @@
         let searchQuery = '';
         let sortOrder = 'newest';
         let reviewFilter = 'all';
+        let flashcardTagFilter = '';
         let studyMode = false;
         let revealedCardIds = new Set();
         let formTags = []; // Tags currently staged in the Add/Edit modal
@@ -1408,6 +1412,7 @@
             searchQuery = '';
             sortOrder = 'newest';
             reviewFilter = 'all';
+            flashcardTagFilter = '';
             studyMode = false;
             revealedCardIds.clear();
             currentFlashcardId = null;
@@ -1416,6 +1421,7 @@
             document.getElementById('sortSelect').value = 'newest';
             document.getElementById('reviewStatusFilter').value = 'all';
             document.getElementById('flashcardReviewFilter').value = 'all';
+            document.getElementById('flashcardTagFilter').value = '';
             document.getElementById('clearSearchBtn').classList.add('hidden');
             document.getElementById('studyModeBanner').classList.add('hidden');
             document.getElementById('studyModeBtn').className = 'flex items-center gap-2 px-2 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-slate-700 bg-navy-800 hover:bg-slate-700 text-slate-100';
@@ -1708,6 +1714,12 @@
         function getReviewFilteredCases() {
             return cases.filter(matchesReviewFilter);
         }
+        function getFlashcardFilteredCases() {
+            const filteredCases = getReviewFilteredCases();
+            return flashcardTagFilter
+                ? filteredCases.filter(c => (c.labels || []).includes(flashcardTagFilter))
+                : filteredCases;
+        }
         function getFilteredCases() {
             return cases
                 .filter(c => {
@@ -1745,9 +1757,14 @@
         // 4. RENDERING UI
         // ==========================================
         function renderAll() {
+            renderFlashcardTagFilter();
             renderStatsAndSidebar();
             renderFilterBanner();
             renderCasesList();
+            if (currentFlashcardId && !getFlashcardFilteredCases().some(c => c.id === currentFlashcardId)) {
+                currentFlashcardId = null;
+                flashcardRevealed = false;
+            }
             if (currentFlashcardId) {
                 renderFlashcard();
             } else if (!document.getElementById('flashcardPage').classList.contains('hidden')) {
@@ -1762,10 +1779,49 @@
             reviewFilter = value;
             document.getElementById('reviewStatusFilter').value = value;
             document.getElementById('flashcardReviewFilter').value = value;
-            if (currentFlashcardId && !getReviewFilteredCases().some(c => c.id === currentFlashcardId)) {
+            if (currentFlashcardId && !getFlashcardFilteredCases().some(c => c.id === currentFlashcardId)) {
                 currentFlashcardId = null;
                 flashcardRevealed = false;
             }
+            renderAll();
+        }
+        function renderFlashcardTagFilter() {
+            const select = document.getElementById('flashcardTagFilter');
+            const labels = getLabelCounts().map(([label]) => label);
+            if (flashcardTagFilter && !labels.includes(flashcardTagFilter)) {
+                flashcardTagFilter = '';
+            }
+
+            select.options.length = 0;
+            const allOption = document.createElement('option');
+            allOption.value = '';
+            allOption.textContent = 'All Tags';
+            select.add(allOption);
+            labels.forEach(label => {
+                const option = document.createElement('option');
+                option.value = label;
+                option.textContent = label;
+                select.add(option);
+            });
+            select.value = flashcardTagFilter;
+        }
+        function setFlashcardTagFilter(value) {
+            const labels = getLabelCounts().map(([label]) => label);
+            if (value !== '' && !labels.includes(value)) {
+                throw new Error('Invalid flashcard tag filter');
+            }
+            flashcardTagFilter = value;
+            if (currentFlashcardId && !getFlashcardFilteredCases().some(c => c.id === currentFlashcardId)) {
+                currentFlashcardId = null;
+                flashcardRevealed = false;
+            }
+            renderAll();
+        }
+        function clearFlashcardFilters() {
+            reviewFilter = 'all';
+            flashcardTagFilter = '';
+            document.getElementById('reviewStatusFilter').value = 'all';
+            document.getElementById('flashcardReviewFilter').value = 'all';
             renderAll();
         }
         function showPage(page) {
@@ -1779,7 +1835,7 @@
                 flashcardPage.classList.remove('hidden');
                 flashcardBtn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-navy-900 border border-white transition';
                 bankBtn.className = 'hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white/10 border border-white/20 text-white transition';
-                if (!currentFlashcardId || !getReviewFilteredCases().some(c => c.id === currentFlashcardId)) {
+                if (!currentFlashcardId || !getFlashcardFilteredCases().some(c => c.id === currentFlashcardId)) {
                     currentFlashcardId = null;
                     flashcardRevealed = false;
                     nextRandomCase();
@@ -1794,17 +1850,17 @@
             lucide.createIcons();
         }
         function nextRandomCase() {
-            const availableCases = getReviewFilteredCases();
+            const availableCases = getFlashcardFilteredCases();
             if (!availableCases.length) {
                 currentFlashcardId = null;
                 flashcardRevealed = false;
                 document.getElementById('flashcardContainer').innerHTML = `
                     <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
                         <i data-lucide="book-open" class="w-8 h-8 mx-auto text-slate-300"></i>
-                        <h3 class="font-serif text-xl font-bold text-navy-900 mt-3">${cases.length ? 'No cases match this rating' : 'No cases available'}</h3>
-                        <p class="text-sm text-slate-500 mt-2">${cases.length ? 'Choose another rating or reset the filter to continue.' : 'Add cases to the Case Bank before studying flash cards.'}</p>
+                        <h3 class="font-serif text-xl font-bold text-navy-900 mt-3">${cases.length ? 'No cases match these filters' : 'No cases available'}</h3>
+                        <p class="text-sm text-slate-500 mt-2">${cases.length ? 'Choose another rating or tag, or clear the filters to continue.' : 'Add cases to the Case Bank before studying flash cards.'}</p>
                         ${cases.length
-                            ? `<button onclick="setReviewFilter('all')" class="mt-5 px-4 py-2 rounded-lg text-sm font-semibold bg-navy-900 text-white">Show All Ratings</button>`
+                            ? `<button onclick="clearFlashcardFilters()" class="mt-5 px-4 py-2 rounded-lg text-sm font-semibold bg-navy-900 text-white">Clear Filters</button>`
                             : `<button onclick="showPage('bank')" class="mt-5 px-4 py-2 rounded-lg text-sm font-semibold bg-navy-900 text-white">Go to Case Bank</button>`}
                     </div>
                 `;
