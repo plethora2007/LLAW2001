@@ -240,6 +240,26 @@
                     <button onclick="confirmClearAllData()" class="text-[11px] text-rose-600 hover:text-rose-800 font-medium">Clear All Data</button>
                 </div>
             </div>
+            <!-- Shared Message Board -->
+            <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Message Board</h3>
+                    <button type="button" onclick="loadMessageBoard()" aria-label="Refresh messages" title="Refresh messages" class="p-1 rounded text-slate-500 hover:bg-slate-100 hover:text-navy-900">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <form onsubmit="postBoardMessage(event)" class="space-y-2">
+                    <label for="messageBoardInput" class="sr-only">Write a message</label>
+                    <textarea id="messageBoardInput" rows="3" maxlength="1000" required placeholder="Leave a message for other students..." class="w-full resize-y rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800"></textarea>
+                    <div class="flex justify-end">
+                        <button id="postBoardMessageButton" type="submit" class="px-3 py-2 rounded-lg text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-white transition">Post Message</button>
+                    </div>
+                </form>
+                <p id="messageBoardStatus" role="status" aria-live="polite" class="hidden text-xs rounded-lg px-3 py-2"></p>
+                <div id="messageBoardList" aria-label="Recent messages" class="max-h-80 overflow-y-auto space-y-2">
+                    <p class="text-xs text-slate-400 text-center py-3">Messages will appear here.</p>
+                </div>
+            </section>
         </aside>
         <!-- Main Column: Search, Active Filter Banner & Case Cards -->
         <main class="flex-1 flex flex-col gap-4 min-w-0">
@@ -302,19 +322,15 @@
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Random Case Flash Cards</h2>
             </div>
             <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-shrink-0">
-                <select id="flashcardReviewFilter" onchange="setReviewFilter(this.value)" aria-label="Filter flash cards by review status" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-700 focus:outline-none focus:border-navy-800">
-                    <option value="all">All Ratings</option>
-                    <option value="notRatedOrAgain">Not Rated / Again</option>
-                    <option value="good">Good</option>
-                </select>
                 <select id="flashcardTagFilter" onchange="setFlashcardTagFilter(this.value)" aria-label="Filter flash cards by tag" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-700 focus:outline-none focus:border-navy-800">
                     <option value="">All Tags</option>
                 </select>
                 <div class="flex gap-2">
-                    <button onclick="showPage('bank')" class="flex flex-1 items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition sm:flex-none">
-                        <i data-lucide="library" class="w-4 h-4"></i>
-                        <span>Case Bank</span>
-                    </button>
+                    <select id="flashcardReviewFilter" onchange="setReviewFilter(this.value)" aria-label="Filter flash cards by review status" class="min-w-0 flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-700 focus:outline-none focus:border-navy-800">
+                        <option value="all">All Ratings</option>
+                        <option value="notRatedOrAgain">Not Rated / Again</option>
+                        <option value="good">Good</option>
+                    </select>
                     <button onclick="nextRandomCase()" class="flex flex-1 items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold bg-navy-900 hover:bg-navy-800 text-white transition sm:flex-none sm:px-4">
                         <i data-lucide="shuffle" class="w-4 h-4"></i>
                         <span class="sm:hidden">Next Case</span>
@@ -1447,6 +1463,7 @@
             appShell.classList.remove('hidden');
             showAuthMessage('');
             document.getElementById('authPassword').value = '';
+            loadMessageBoard();
         }
 
         // ==========================================
@@ -1482,6 +1499,113 @@
             if (error) {
                 console.error('Delete error:', error);
                 showToast('Could not delete from cloud');
+            }
+        }
+
+        function renderMessageBoard(messages) {
+            const list = document.getElementById('messageBoardList');
+            list.replaceChildren();
+            if (!messages.length) {
+                const emptyMessage = document.createElement('p');
+                emptyMessage.className = 'text-xs text-slate-400 text-center py-3';
+                emptyMessage.textContent = 'No messages yet. Start the conversation.';
+                list.appendChild(emptyMessage);
+                return;
+            }
+
+            messages.forEach(message => {
+                const article = document.createElement('article');
+                article.className = 'rounded-lg border border-slate-100 bg-slate-50 p-3';
+
+                const metadata = document.createElement('div');
+                metadata.className = 'flex items-center justify-between gap-2 mb-1';
+
+                const author = document.createElement('span');
+                author.className = 'text-[11px] font-semibold text-slate-600';
+                author.textContent = message.user_id === currentUser.id ? 'You' : 'Member';
+                metadata.appendChild(author);
+
+                const createdAt = new Date(message.created_at);
+                if (!Number.isNaN(createdAt.getTime())) {
+                    const time = document.createElement('time');
+                    time.className = 'text-[10px] text-slate-400 text-right';
+                    time.dateTime = createdAt.toISOString();
+                    time.textContent = createdAt.toLocaleString();
+                    metadata.appendChild(time);
+                }
+
+                const content = document.createElement('p');
+                content.className = 'text-sm text-slate-700 whitespace-pre-wrap break-words';
+                content.textContent = message.content;
+                article.append(metadata, content);
+                list.appendChild(article);
+            });
+        }
+
+        async function loadMessageBoard() {
+            const list = document.getElementById('messageBoardList');
+            const status = document.getElementById('messageBoardStatus');
+            if (!currentUser) return false;
+            const userId = currentUser.id;
+            list.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">Loading messages...</p>';
+            status.textContent = '';
+            status.classList.add('hidden');
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('messages')
+                    .select('id, user_id, content, created_at')
+                    .order('created_at', { ascending: false })
+                    .limit(50);
+                if (error) throw error;
+                if (!currentUser || currentUser.id !== userId) return false;
+                renderMessageBoard(data || []);
+                return true;
+            } catch (error) {
+                console.error('Message board load error:', error);
+                list.innerHTML = '<p class="text-xs text-rose-600 text-center py-3">Could not load messages. Check the message board setup and try again.</p>';
+                return false;
+            }
+        }
+
+        async function postBoardMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('messageBoardInput');
+            const status = document.getElementById('messageBoardStatus');
+            const content = input.value.trim();
+            if (!content) {
+                input.focus();
+                return;
+            }
+            if (!currentUser) {
+                status.textContent = 'Sign in to post a message.';
+                status.className = 'text-xs rounded-lg px-3 py-2 bg-rose-50 text-rose-700 border border-rose-200';
+                return;
+            }
+
+            const button = document.getElementById('postBoardMessageButton');
+            button.disabled = true;
+            button.textContent = 'Posting...';
+            status.textContent = '';
+            status.classList.add('hidden');
+            try {
+                const { error } = await supabaseClient
+                    .from('messages')
+                    .insert({ user_id: currentUser.id, content });
+                if (error) throw error;
+                input.value = '';
+                const loaded = await loadMessageBoard();
+                if (loaded) {
+                    status.textContent = 'Message posted.';
+                    status.className = 'text-xs rounded-lg px-3 py-2 bg-emerald-50 text-emerald-700 border border-emerald-200';
+                }
+            } catch (error) {
+                console.error('Message board post error:', error);
+                status.textContent = 'Could not post your message. Check the message board setup and try again.';
+                status.className = 'text-xs rounded-lg px-3 py-2 bg-rose-50 text-rose-700 border border-rose-200';
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Post Message';
             }
         }
 
