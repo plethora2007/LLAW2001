@@ -85,7 +85,7 @@
                     <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">
                 </div>
                 <div class="text-right">
-                    <button type="button" onclick="requestPasswordReset()" class="text-sm font-medium text-indigo-700 hover:text-indigo-900">Forgot password?</button>
+                    <button type="button" onclick="showPasswordResetPanel()" class="text-sm font-medium text-indigo-700 hover:text-indigo-900">Forgot my password?</button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                     <button type="submit" class="px-4 py-2.5 rounded-lg text-sm font-semibold bg-navy-900 hover:bg-navy-800 text-white transition">Sign In</button>
@@ -93,6 +93,21 @@
                 </div>
             </form>
             <p id="authMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
+        </section>
+        <section id="passwordResetPanel" class="hidden w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8">
+            <div class="text-center mb-6">
+                <h1 class="font-serif text-2xl font-bold text-navy-900">Reset your password</h1>
+                <p class="text-sm text-slate-500 mt-1">Enter your account email and we’ll send you a password reset link.</p>
+            </div>
+            <form onsubmit="requestPasswordReset(event)" class="space-y-4">
+                <div>
+                    <label for="resetEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Email</label>
+                    <input id="resetEmail" type="email" autocomplete="email" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">
+                </div>
+                <button type="submit" class="w-full px-4 py-2.5 rounded-lg text-sm font-semibold bg-navy-900 hover:bg-navy-800 text-white transition">Send Reset Link</button>
+                <button type="button" onclick="showSignInPanel()" class="w-full px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">Back to Sign In</button>
+            </form>
+            <p id="passwordResetMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
         </section>
         <section id="passwordUpdatePanel" class="hidden w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8">
             <div class="text-center mb-6">
@@ -1211,25 +1226,49 @@
             }
         }
 
-        async function requestPasswordReset() {
+        function showPasswordResetPanel() {
+            document.getElementById('resetEmail').value = document.getElementById('authEmail').value.trim();
+            document.getElementById('authFormPanel').classList.add('hidden');
+            document.getElementById('passwordUpdatePanel').classList.add('hidden');
+            document.getElementById('passwordResetPanel').classList.remove('hidden');
+            document.getElementById('passwordResetMessage').classList.add('hidden');
             showAuthMessage('');
-            const emailInput = document.getElementById('authEmail');
+            document.getElementById('resetEmail').focus();
+        }
+
+        function showSignInPanel() {
+            isPasswordRecovery = false;
+            document.getElementById('authEmail').value = document.getElementById('resetEmail').value.trim();
+            document.getElementById('passwordResetPanel').classList.add('hidden');
+            document.getElementById('passwordUpdatePanel').classList.add('hidden');
+            document.getElementById('authFormPanel').classList.remove('hidden');
+        }
+
+        async function requestPasswordReset(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('resetEmail');
             if (!emailInput.value.trim() || !emailInput.checkValidity()) {
                 emailInput.reportValidity();
                 return;
             }
+            const message = document.getElementById('passwordResetMessage');
+            message.textContent = 'Sending reset link...';
+            message.className = 'text-sm mt-4 rounded-lg px-3 py-2 bg-sky-50 text-sky-800 border border-sky-200';
             try {
                 const { error } = await supabaseClient.auth.resetPasswordForEmail(emailInput.value.trim(), {
                     redirectTo: PASSWORD_RESET_REDIRECT_URL
                 });
                 if (error) {
-                    showAuthMessage(error.message);
+                    message.textContent = error.message;
+                    message.className = 'text-sm mt-4 rounded-lg px-3 py-2 bg-rose-50 text-rose-700 border border-rose-200';
                     return;
                 }
-                showAuthMessage('If an account exists for that email, a password reset link will be sent.', 'info');
+                message.textContent = 'If an account exists for that email, a password reset link will be sent.';
+                message.className = 'text-sm mt-4 rounded-lg px-3 py-2 bg-sky-50 text-sky-800 border border-sky-200';
             } catch (error) {
                 console.error('Password reset request error:', error);
-                showAuthMessage('Could not send a password reset email. Check your connection and try again.');
+                message.textContent = 'Could not send a password reset email. Check your connection and try again.';
+                message.className = 'text-sm mt-4 rounded-lg px-3 py-2 bg-rose-50 text-rose-700 border border-rose-200';
             }
         }
 
@@ -1238,6 +1277,7 @@
             document.getElementById('appShell').classList.add('hidden');
             document.getElementById('authPage').classList.remove('hidden');
             document.getElementById('authFormPanel').classList.add('hidden');
+            document.getElementById('passwordResetPanel').classList.add('hidden');
             document.getElementById('passwordUpdatePanel').classList.remove('hidden');
             document.getElementById('passwordUpdateMessage').classList.add('hidden');
         }
@@ -1257,7 +1297,9 @@
             try {
                 const { data, error } = await supabaseClient.auth.updateUser({ password });
                 if (error) {
-                    message.textContent = error.message;
+                    message.textContent = error.message === 'Auth session missing!'
+                        ? 'Your reset session has ended or was signed out. Request a new reset link and open it again without signing out.'
+                        : error.message;
                     message.className = 'text-sm mt-4 rounded-lg px-3 py-2 bg-rose-50 text-rose-700 border border-rose-200';
                     return;
                 }
@@ -1333,6 +1375,9 @@
                     if (event === 'PASSWORD_RECOVERY') {
                         showPasswordUpdatePanel();
                         return;
+                    }
+                    if (event === 'SIGNED_OUT' && isPasswordRecovery) {
+                        showSignInPanel();
                     }
                     if (isPasswordRecovery && event !== 'SIGNED_OUT') return;
                     handleAuthSession(session).catch(error => {
