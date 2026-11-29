@@ -1,3 +1,107 @@
-# LLAW2001
-Made by plethora2007 with gemeni and co-pilot
-Flashcard mode, individual case repository and more for HKU LLAW2001 required cases.
+# LLAW2001 Required Cases
+
+Version 2.3 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
+
+**Live site:** https://plethora2007.github.io/LLAW2001/
+
+## Features
+
+- Sign up, sign in, and recover a password with Supabase Auth.
+- Maintain a private case bank with search, sorting, labels, and review ratings.
+- Study with random flashcards, active-recall reveal, tag filters, and rating filters.
+- Import and export case data as JSON.
+- Share messages with other signed-in users on the message board.
+- Responsive layouts for phones and desktop screens.
+
+## Run and deploy
+
+There is no build step or package installation. The app is served from `index.html` and loads Tailwind CSS, Lucide icons, and Supabase JS from CDNs, so a network connection is required.
+
+To publish with GitHub Pages:
+
+1. Put `index.html` at the root of the repository.
+2. In GitHub, open **Settings → Pages** and select the branch and `/ (root)` as the publishing source.
+3. Configure the Supabase project as described below.
+
+## Supabase configuration
+
+The app uses Supabase for authentication, per-user case data, and the shared message board. In `index.html`, configure these constants for your Supabase project:
+
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY` (use the project's publishable/anon key; never put a `service_role` key in this client-side app)
+- `PASSWORD_RESET_REDIRECT_URL` (the deployed app URL)
+
+Enable the Email provider in Supabase Auth. Under **Authentication → URL Configuration**, set the Site URL to the deployed URL and add it to Redirect URLs. For this deployment, use:
+
+```text
+https://plethora2007.github.io/LLAW2001/
+```
+
+For local development, serve the files from an HTTP server rather than opening `index.html` as a `file://` URL. Add the local URL to Supabase Redirect URLs and temporarily set `PASSWORD_RESET_REDIRECT_URL` to that URL if testing password recovery locally.
+
+## Database setup
+
+Run the following SQL in **Supabase → SQL Editor** for a new project. It creates the user-owned case table and the shared message board, with row-level security enabled.
+
+```sql
+create table if not exists public.cases (
+    id text primary key,
+    user_id uuid not null references auth.users(id) on delete cascade,
+    name text not null,
+    citation text,
+    year integer,
+    labels text[] not null default '{}',
+    ratio text,
+    review_status text check (review_status is null or review_status in ('again', 'good')),
+    is_sample boolean not null default false,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+);
+
+create index if not exists cases_user_created_at_idx
+    on public.cases (user_id, created_at desc);
+
+alter table public.cases enable row level security;
+grant select, insert, update, delete on public.cases to authenticated;
+
+drop policy if exists cases_select_own on public.cases;
+create policy cases_select_own on public.cases
+    for select to authenticated using (auth.uid() = user_id);
+
+drop policy if exists cases_insert_own on public.cases;
+create policy cases_insert_own on public.cases
+    for insert to authenticated with check (auth.uid() = user_id);
+
+drop policy if exists cases_update_own on public.cases;
+create policy cases_update_own on public.cases
+    for update to authenticated
+    using (auth.uid() = user_id)
+    with check (auth.uid() = user_id);
+
+drop policy if exists cases_delete_own on public.cases;
+create policy cases_delete_own on public.cases
+    for delete to authenticated using (auth.uid() = user_id);
+
+create table if not exists public.messages (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references auth.users(id) on delete cascade,
+    content text not null check (char_length(btrim(content)) between 1 and 1000),
+    created_at timestamptz not null default now()
+);
+
+create index if not exists messages_created_at_idx
+    on public.messages (created_at desc);
+
+alter table public.messages enable row level security;
+grant select, insert on public.messages to authenticated;
+
+drop policy if exists messages_select_authenticated on public.messages;
+create policy messages_select_authenticated on public.messages
+    for select to authenticated using (true);
+
+drop policy if exists messages_insert_own on public.messages;
+create policy messages_insert_own on public.messages
+    for insert to authenticated with check (auth.uid() = user_id);
+```
+
+The message board shows the 50 newest messages. Signed-in users can read all posts and insert messages as themselves; the browser client does not expose edit or delete actions for posts.
