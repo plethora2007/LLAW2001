@@ -66,7 +66,8 @@
     </style>
 </head>
 <body class="bg-paper text-ink font-sans antialiased min-h-screen flex flex-col">
-    <main id="authPage" class="flex flex-1 items-center justify-center px-4 py-10">
+    <main id="authPage" class="flex flex-1 flex-col items-center px-4 py-6">
+        <div class="flex w-full flex-1 items-center justify-center">
         <section id="authFormPanel" class="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8">
             <div class="text-center mb-6">
                 <div class="inline-flex bg-amber-100 text-amber-700 p-3 rounded-xl">
@@ -127,6 +128,8 @@
             </form>
             <p id="passwordUpdateMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
         </section>
+        </div>
+        <p class="mt-4 text-center text-xs text-slate-400">Version 2.3</p>
     </main>
     <div id="appShell" class="hidden min-h-screen flex flex-col">
     <!-- Top Academic Header -->
