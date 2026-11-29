@@ -404,6 +404,8 @@
         const SUPABASE_URL = 'https://sgrgzhzlblevralnlkut.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_plcWT-XVFzZWGiev7Rg1YA_5oANOlCa';
         const PASSWORD_RESET_REDIRECT_URL = 'https://plethora2007.github.io/LLAW2001/';
+        const IS_PASSWORD_RECOVERY_REDIRECT =
+            new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     </script>
 
@@ -1178,7 +1180,7 @@
         let flashcardRevealed = false;
         let currentUser = null;
         let isLoadingDefaultCases = false;
-        let isPasswordRecovery = false;
+        let isPasswordRecovery = IS_PASSWORD_RECOVERY_REDIRECT;
 
         function showAuthMessage(message, type = 'error') {
             const element = document.getElementById('authMessage');
@@ -1324,6 +1326,8 @@
         }
 
         async function initializeAuth() {
+            if (isPasswordRecovery) showPasswordUpdatePanel();
+
             supabaseClient.auth.onAuthStateChange((event, session) => {
                 window.setTimeout(() => {
                     if (event === 'PASSWORD_RECOVERY') {
@@ -1344,6 +1348,7 @@
                 showAuthMessage(error.message);
                 return;
             }
+            if (isPasswordRecovery) return;
             await handleAuthSession(data.session);
         }
 
