@@ -7,6 +7,7 @@ Version 2.3 of a mobile-friendly study app for the LLAW2001 required cases. The 
 ## Features
 
 - Sign up, sign in, and recover a password with Supabase Auth.
+- Sign in with a passkey after registering one while signed in.
 - Maintain a private case bank with search, sorting, labels, and review ratings.
 - Study with random flashcards, active-recall reveal, tag filters, and rating filters.
 - Import and export case data as JSON.
@@ -36,6 +37,14 @@ Enable the Email provider in Supabase Auth. Under **Authentication → URL Confi
 ```text
 https://plethora2007.github.io/LLAW2001/
 ```
+
+Passkey sign-in uses Supabase's experimental WebAuthn support and requires `@supabase/supabase-js` v2.105.0 or later. In **Authentication → Passkeys**, enable passkey authentication and configure:
+
+- **Relying Party Display Name:** `LLAW2001 Required Cases`
+- **Relying Party ID:** `plethora2007.github.io`
+- **Relying Party Origins:** `https://plethora2007.github.io`
+
+Users can register a passkey from **Account Security** after signing in. They can then choose **Sign in with a passkey** on the login screen. Open the app directly at its GitHub Pages URL for passkey ceremonies; avoid using a Google Sites embed.
 
 For local development, serve the files from an HTTP server rather than opening `index.html` as a `file://` URL. Add the local URL to Supabase Redirect URLs and temporarily set `PASSWORD_RESET_REDIRECT_URL` to that URL if testing password recovery locally.
 
