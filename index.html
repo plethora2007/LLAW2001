@@ -403,6 +403,7 @@
     <script>
         const SUPABASE_URL = 'https://sgrgzhzlblevralnlkut.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_plcWT-XVFzZWGiev7Rg1YA_5oANOlCa';
+        const PASSWORD_RESET_REDIRECT_URL = 'https://plethora2007.github.io/LLAW2001/';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     </script>
 
@@ -1217,7 +1218,7 @@
             }
             try {
                 const { error } = await supabaseClient.auth.resetPasswordForEmail(emailInput.value.trim(), {
-                    redirectTo: window.location.href.split('#')[0]
+                    redirectTo: PASSWORD_RESET_REDIRECT_URL
                 });
                 if (error) {
                     showAuthMessage(error.message);
