@@ -139,7 +139,7 @@
             <p id="passwordUpdateMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
         </section>
         </div>
-        <p class="mt-4 text-center text-xs text-slate-400">Version 2.6</p>
+        <p class="mt-4 text-center text-xs text-slate-400">Version 2.7</p>
     </main>
     <div id="appShell" class="hidden min-h-screen flex flex-col">
     <!-- Top Academic Header -->
@@ -281,6 +281,12 @@
                     <p class="text-xs text-slate-400 text-center py-3">Messages will appear here.</p>
                 </div>
             </section>
+            <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-2">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Registered Accounts</h3>
+                <p id="registeredAccountCount" role="status" aria-live="polite" class="text-sm text-slate-700">
+                    Registered accounts: Loading...
+                </p>
+            </section>
             <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-3">
                 <div>
                     <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Account Security</h3>
@@ -290,9 +296,6 @@
                     Register a Passkey
                 </button>
                 <p id="passkeySetupMessage" role="status" aria-live="polite" class="hidden text-xs rounded-lg px-3 py-2"></p>
-                <p id="registeredAccountCount" role="status" aria-live="polite" class="text-xs text-slate-500 text-center">
-                    Registered accounts: Loading...
-                </p>
             </section>
         </aside>
         <!-- Main Column: Search, Active Filter Banner & Case Cards -->
