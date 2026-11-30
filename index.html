@@ -290,6 +290,9 @@
                     Register a Passkey
                 </button>
                 <p id="passkeySetupMessage" role="status" aria-live="polite" class="hidden text-xs rounded-lg px-3 py-2"></p>
+                <p id="registeredAccountCount" role="status" aria-live="polite" class="text-xs text-slate-500 text-center">
+                    Registered accounts: Loading...
+                </p>
             </section>
         </aside>
         <!-- Main Column: Search, Active Filter Banner & Case Cards -->
@@ -1567,6 +1570,7 @@
             showAuthMessage('');
             document.getElementById('authPassword').value = '';
             loadMessageBoard();
+            loadRegisteredAccountCount();
         }
 
         // ==========================================
@@ -1604,6 +1608,23 @@
             if (error) {
                 console.error('Delete error:', error);
                 showToast('Could not delete from cloud');
+            }
+        }
+
+        async function loadRegisteredAccountCount() {
+            const countElement = document.getElementById('registeredAccountCount');
+            countElement.textContent = 'Registered accounts: Loading...';
+
+            try {
+                const { data, error } = await supabaseClient.rpc('get_registered_account_count');
+                if (error) throw error;
+                if (!Number.isSafeInteger(data) || data < 0) {
+                    throw new Error('Registered account count returned an invalid value');
+                }
+                countElement.textContent = `Registered accounts: ${data.toLocaleString()}`;
+            } catch (error) {
+                console.error('Registered account count error:', error);
+                countElement.textContent = 'Registered account count unavailable. Apply the Supabase setup SQL.';
             }
         }
 
