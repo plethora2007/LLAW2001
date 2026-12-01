@@ -140,7 +140,7 @@
             <p id="passwordUpdateMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
         </section>
         </div>
-        <p class="mt-4 text-center text-xs text-slate-400">Version 2.9</p>
+        <p class="mt-4 text-center text-xs text-slate-400">Version 2.10</p>
         <nav aria-label="Legal" class="mt-3 flex justify-center gap-5 text-xs">
             <a href="terms.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Terms and Conditions</a>
             <a href="disclaimer.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Disclaimer</a>
@@ -287,10 +287,12 @@
                 </div>
             </section>
             <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-2">
-                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Registered Accounts</h3>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Information About This Site</h3>
                 <p id="registeredAccountCount" role="status" aria-live="polite" class="text-sm text-slate-700">
-                    Registered accounts: Loading...
-                </nav>
+                    Number of accounts: Loading...
+                </p>
+                <p class="text-sm text-slate-700">Date of creation: 2026.11.27</p>
+                <p class="text-sm text-slate-700">Version 2.10</p>
             </section>
             <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-3">
                 <div>
@@ -1622,7 +1624,7 @@
 
         async function loadRegisteredAccountCount() {
             const countElement = document.getElementById('registeredAccountCount');
-            countElement.textContent = 'Registered accounts: Loading...';
+            countElement.textContent = 'Number of accounts: Loading...';
 
             try {
                 const { data, error } = await supabaseClient.rpc('get_registered_account_count');
@@ -1630,10 +1632,10 @@
                 if (!Number.isSafeInteger(data) || data < 0) {
                     throw new Error('Registered account count returned an invalid value');
                 }
-                countElement.textContent = `Registered accounts: ${data.toLocaleString()}`;
+                countElement.textContent = `Number of accounts: ${data.toLocaleString()}`;
             } catch (error) {
                 console.error('Registered account count error:', error);
-                countElement.textContent = 'Registered account count unavailable. Apply the Supabase setup SQL.';
+                countElement.textContent = 'Number of accounts unavailable. Apply the Supabase setup SQL.';
             }
         }
 
