@@ -1,6 +1,6 @@
 # LLAW2001 Required Cases
 
-Version 2.7 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
+Version 2.8 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
 
 **Live site:** https://plethora2007.github.io/LLAW2001/
 
@@ -12,6 +12,7 @@ Version 2.7 of a mobile-friendly study app for the LLAW2001 required cases. The 
 - Study with random flashcards, active-recall reveal, tag filters, and rating filters.
 - Import and export case data as JSON.
 - Share messages with other signed-in users on the message board.
+- Read the app's Terms and Conditions and Disclaimer from the footer.
 - Responsive layouts for phones and desktop screens.
 
 ## Run and deploy
