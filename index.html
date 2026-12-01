@@ -289,7 +289,7 @@
             <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-2">
                 <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">About This Site</h3>
                 <p id="registeredAccountCount" role="status" aria-live="polite" class="text-sm text-slate-700">
-                    Number of accounts: Loading...
+                    Number of live accounts: Loading...
                 </p>
                 <p class="text-sm text-slate-700">Date of creation: 2026.11.27</p>
                 <p class="text-sm text-slate-700">Last Updated: 2026.12.01</p>
@@ -1625,7 +1625,7 @@
 
         async function loadRegisteredAccountCount() {
             const countElement = document.getElementById('registeredAccountCount');
-            countElement.textContent = 'Number of accounts: Loading...';
+            countElement.textContent = 'Number of live accounts: Loading...';
 
             try {
                 const { data, error } = await supabaseClient.rpc('get_registered_account_count');
@@ -1633,10 +1633,10 @@
                 if (!Number.isSafeInteger(data) || data < 0) {
                     throw new Error('Registered account count returned an invalid value');
                 }
-                countElement.textContent = `Number of accounts: ${data.toLocaleString()}`;
+                countElement.textContent = `Number of live accounts: ${data.toLocaleString()}`;
             } catch (error) {
                 console.error('Registered account count error:', error);
-                countElement.textContent = 'Number of accounts unavailable. Apply the Supabase setup SQL.';
+                countElement.textContent = 'Number of live accounts unavailable. Apply the Supabase setup SQL.';
             }
         }
 
