@@ -1,12 +1,13 @@
 # LLAW2001 Required Cases
 
-Version 2.10 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
+Version 2.11 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
 
 **Live site:** https://plethora2007.github.io/LLAW2001/
 
 ## Features
 
 - Sign up, sign in, and recover a password with Supabase Auth.
+- Sign in with LinkedIn through Supabase OAuth.
 - Sign in with a passkey after registering one while signed in.
 - Maintain a private case bank with search, sorting, labels, and review ratings.
 - Study with random flashcards, active-recall reveal, tag filters, and rating filters.
@@ -46,6 +47,25 @@ Passkey sign-in uses Supabase's experimental WebAuthn support and requires `@sup
 - **Relying Party Origins:** `https://plethora2007.github.io`
 
 Users can register a passkey from **Account Security** after signing in. They can then choose **Sign in with a passkey** on the login screen. Open the app directly at its GitHub Pages URL for passkey ceremonies; avoid using a Google Sites embed.
+
+### LinkedIn sign-in
+
+LinkedIn sign-in uses the Supabase **LinkedIn (OIDC)** provider:
+
+1. Create or open a LinkedIn app in the LinkedIn Developer Portal and enable Sign In with LinkedIn using OpenID Connect.
+2. In Supabase, open **Authentication → Providers → LinkedIn (OIDC)**, enable it, and enter the LinkedIn Client ID and Client Secret.
+3. Copy the Supabase callback URL shown in the provider settings:
+
+   ```text
+   https://sgrgzhzlblevralnlkut.supabase.co/auth/v1/callback
+   ```
+
+4. Add that callback URL to the LinkedIn app's authorized redirect URLs.
+5. Under **Authentication → URL Configuration**, keep the deployed app URL in Supabase's Redirect URLs:
+
+   ```text
+   https://plethora2007.github.io/LLAW2001/
+   ```
 
 For local development, serve the files from an HTTP server rather than opening `index.html` as a `file://` URL. Add the local URL to Supabase Redirect URLs and temporarily set `PASSWORD_RESET_REDIRECT_URL` to that URL if testing password recovery locally.
 
