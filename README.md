@@ -1,6 +1,6 @@
 # LLAW2001 Required Cases
 
-Version 2.11 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
+Version 2.12 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
 
 **Live site:** https://plethora2007.github.io/LLAW2001/
 
@@ -8,6 +8,7 @@ Version 2.11 of a mobile-friendly study app for the LLAW2001 required cases. The
 
 - Sign up, sign in, and recover a password with Supabase Auth.
 - Sign in with LinkedIn through Supabase OAuth.
+- Sign in with Google through Supabase OAuth.
 - Sign in with a passkey after registering one while signed in.
 - Maintain a private case bank with search, sorting, labels, and review ratings.
 - Study with random flashcards, active-recall reveal, tag filters, and rating filters.
@@ -62,6 +63,24 @@ LinkedIn sign-in uses the Supabase **LinkedIn (OIDC)** provider:
 
 4. Add that callback URL to the LinkedIn app's authorized redirect URLs.
 5. Under **Authentication → URL Configuration**, keep the deployed app URL in Supabase's Redirect URLs:
+
+   ```text
+   https://plethora2007.github.io/LLAW2001/
+   ```
+
+### Google sign-in
+
+Google sign-in uses Supabase OAuth:
+
+1. Create an OAuth client ID in the Google Cloud Console and configure the OAuth consent screen.
+2. In Supabase, open **Authentication → Providers → Google**, enable it, and enter the Google Client ID and Client Secret.
+3. Copy the Supabase callback URL shown in the provider settings and add it to the Google OAuth client's authorized redirect URIs:
+
+   ```text
+   https://sgrgzhzlblevralnlkut.supabase.co/auth/v1/callback
+   ```
+
+4. Ensure the deployed app URL is listed in Supabase **Authentication → URL Configuration → Redirect URLs**:
 
    ```text
    https://plethora2007.github.io/LLAW2001/
