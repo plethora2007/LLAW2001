@@ -109,7 +109,16 @@
                 </svg>
                 <span id="linkedInSignInButtonText">Continue with LinkedIn</span>
             </button>
-            <p class="text-xs text-center text-slate-400 mt-2">Use a passkey or LinkedIn for faster sign-in.</p>
+            <button type="button" onclick="signInWithGoogle()" class="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+                <svg class="w-4 h-4" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.72 7.18l7.62 5.91c4.45-4.11 7.14-10.16 7.14-17.56z"/>
+                    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.84 2.26-8.28 2.26-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                <span id="googleSignInButtonText">Continue with Google</span>
+            </button>
+            <p class="text-xs text-center text-slate-400 mt-2">Use a passkey, LinkedIn, or Google for faster sign-in.</p>
             <p id="authMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
         </section>
         <section id="passwordResetPanel" class="hidden w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8">
@@ -146,7 +155,7 @@
             <p id="passwordUpdateMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
         </section>
         </div>
-        <p class="mt-4 text-center text-xs text-slate-400">Version 2.11</p>
+        <p class="mt-4 text-center text-xs text-slate-400">Version 2.12</p>
         <nav aria-label="Legal" class="mt-3 flex justify-center gap-5 text-xs">
             <a href="terms.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Terms and Conditions</a>
             <a href="disclaimer.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Disclaimer</a>
@@ -298,8 +307,8 @@
                     Number of live accounts: Loading...
                 </p>
                 <p class="text-sm text-slate-700">Date of creation: 2026.11.27</p>
-                <p class="text-sm text-slate-700">Last Updated: 2026.12.01</p>
-                <p class="text-sm text-slate-700">Version Number: 2.11</p>
+                <p class="text-sm text-slate-700">Last Updated: 2026.12.02</p>
+                <p class="text-sm text-slate-700">Version Number: 2.12</p>
             </section>
             <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-3">
                 <div>
@@ -489,7 +498,7 @@
     <script>
         const SUPABASE_URL = 'https://sgrgzhzlblevralnlkut.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_plcWT-XVFzZWGiev7Rg1YA_5oANOlCa';
-        const PASSWORD_RESET_REDIRECT_URL = 'https://plethora2007.github.io/LLAW2001/';
+        const APP_REDIRECT_URL = 'https://plethora2007.github.io/LLAW2001/';
         const IS_PASSWORD_RECOVERY_REDIRECT =
             new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -1347,7 +1356,7 @@
                 const { error } = await supabaseClient.auth.signInWithOAuth({
                     provider: 'linkedin_oidc',
                     options: {
-                        redirectTo: window.location.origin + window.location.pathname
+                        redirectTo: APP_REDIRECT_URL
                     }
                 });
                 if (error) {
@@ -1360,6 +1369,32 @@
                 showAuthMessage(error.message || 'Could not start LinkedIn sign-in. Try again.');
                 button.disabled = false;
                 buttonText.textContent = 'Continue with LinkedIn';
+            }
+        }
+
+        async function signInWithGoogle() {
+            showAuthMessage('');
+            const buttonText = document.getElementById('googleSignInButtonText');
+            const button = buttonText.closest('button');
+            button.disabled = true;
+            buttonText.textContent = 'Redirecting to Google...';
+            try {
+                const { error } = await supabaseClient.auth.signInWithOAuth({
+                    provider: 'google',
+                    options: {
+                        redirectTo: APP_REDIRECT_URL
+                    }
+                });
+                if (error) {
+                    showAuthMessage(error.message);
+                    button.disabled = false;
+                    buttonText.textContent = 'Continue with Google';
+                }
+            } catch (error) {
+                console.error('Google sign-in error:', error);
+                showAuthMessage(error.message || 'Could not start Google sign-in. Try again.');
+                button.disabled = false;
+                buttonText.textContent = 'Continue with Google';
             }
         }
 
@@ -1426,7 +1461,7 @@
             message.className = 'text-sm mt-4 rounded-lg px-3 py-2 bg-sky-50 text-sky-800 border border-sky-200';
             try {
                 const { error } = await supabaseClient.auth.resetPasswordForEmail(emailInput.value.trim(), {
-                    redirectTo: PASSWORD_RESET_REDIRECT_URL
+                    redirectTo: APP_REDIRECT_URL
                 });
                 if (error) {
                     message.textContent = error.message;
