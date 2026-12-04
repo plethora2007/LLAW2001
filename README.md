@@ -16,7 +16,7 @@ Version 3.1 of a mobile-friendly study app for the LLAW2001 required cases. The 
 - Share messages with other signed-in users on the message board.
 - Read the app's Terms and Conditions and Disclaimer from the footer.
 - Responsive layouts for phones and desktop screens.
-- Automatically follow the device's light or dark appearance preference.
+- Follow the device's light or dark appearance by default, with a persistent manual theme toggle.
 
 ## Run and deploy
 
