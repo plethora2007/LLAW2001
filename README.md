@@ -1,6 +1,6 @@
 # LLAW2001 Required Cases
 
-Version 2.12 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
+Version 2.13 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
 
 **Live site:** https://plethora2007.github.io/LLAW2001/
 
@@ -11,7 +11,7 @@ Version 2.12 of a mobile-friendly study app for the LLAW2001 required cases. The
 - Sign in with Google through Supabase OAuth.
 - Sign in with a passkey after registering one while signed in.
 - Maintain a private case bank with search, sorting, labels, and review ratings.
-- Study with random flashcards, active-recall reveal, tag filters, and rating filters.
+- Study with random flashcards in Case → Holding or reverse Name the Case mode, with active-recall reveal, tag filters, and rating filters.
 - Import and export case data as JSON.
 - Share messages with other signed-in users on the message board.
 - Read the app's Terms and Conditions and Disclaimer from the footer.
