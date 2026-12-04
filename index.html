@@ -138,6 +138,16 @@
         [data-theme="dark"] [class~="bg-slate-200"] {
             background-color: #475569 !important;
         }
+        [data-theme="dark"] .flashcard-holding {
+            background-color: #064e3b !important;
+            border-color: #047857 !important;
+        }
+        [data-theme="dark"] .flashcard-holding-label {
+            color: #6ee7b7 !important;
+        }
+        [data-theme="dark"] .flashcard-holding .flashcard-holding-text {
+            color: #f8fafc !important;
+        }
         [data-theme="dark"] [class~="text-ink"],
         [data-theme="dark"] [class~="text-navy-900"],
         [data-theme="dark"] [class~="text-navy-800"],
@@ -269,7 +279,7 @@
             <p id="passwordUpdateMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
         </section>
         </div>
-        <p class="mt-4 text-center text-xs text-slate-400">Version 3.3</p>
+        <p class="mt-4 text-center text-xs text-slate-400">Version 3.2</p>
         <nav aria-label="Legal" class="mt-3 flex justify-center gap-5 text-xs">
             <a href="terms.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Terms and Conditions</a>
             <a href="disclaimer.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Disclaimer</a>
@@ -426,7 +436,7 @@
                 </p>
                 <p class="text-sm text-slate-700">Date of creation: 2026.11.27</p>
                 <p class="text-sm text-slate-700">Last Updated: 2026.12.04</p>
-                <p class="text-sm text-slate-700">Version Number: 3.3</p>
+                <p class="text-sm text-slate-700">Version Number: 3.2</p>
             </section>
             <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-3">
                 <div>
@@ -2400,12 +2410,12 @@
                         <div class="mt-5 flex flex-wrap gap-2">${labels}</div>
                         ${reviewStatus ? `<div class="mt-3">${reviewStatus}</div>` : ''}
                         <div class="mt-6 border-t border-slate-200 pt-6">
-                            <p class="text-xs font-semibold uppercase tracking-wider ${showHolding ? 'text-emerald-700' : 'text-slate-400'}">
+                            <p class="flashcard-holding-label text-xs font-semibold uppercase tracking-wider ${showHolding ? 'text-emerald-700' : 'text-slate-400'}">
                                 ${showHolding ? (isReverseFlashcard ? 'Holding' : 'Facts & Holding') : 'Facts hidden'}
                             </p>
-                            <div class="mt-3 rounded-xl ${showHolding ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-100 border border-dashed border-slate-300'} p-5 min-h-28 flex items-center">
+                            <div class="mt-3 rounded-xl ${showHolding ? 'flashcard-holding bg-emerald-50 border border-emerald-200' : 'bg-slate-100 border border-dashed border-slate-300'} p-5 min-h-28 flex items-center">
                                 ${showHolding
-                                    ? `<p class="text-sm sm:text-base leading-relaxed text-slate-700">${escapeHtml(currentCase.ratio || 'No facts or holding has been entered for this case.')}</p>`
+                                    ? `<p class="flashcard-holding-text text-sm sm:text-base leading-relaxed text-slate-700">${escapeHtml(currentCase.ratio || 'No facts or holding has been entered for this case.')}</p>`
                                     : `<p class="w-full text-center text-sm font-medium text-slate-500">Click the card to reveal the facts and holding</p>`}
                             </div>
                         </div>
