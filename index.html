@@ -155,7 +155,7 @@
             <p id="passwordUpdateMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
         </section>
         </div>
-        <p class="mt-4 text-center text-xs text-slate-400">Version 2.12</p>
+        <p class="mt-4 text-center text-xs text-slate-400">Version 2.13</p>
         <nav aria-label="Legal" class="mt-3 flex justify-center gap-5 text-xs">
             <a href="terms.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Terms and Conditions</a>
             <a href="disclaimer.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Disclaimer</a>
@@ -307,8 +307,8 @@
                     Number of live accounts: Loading...
                 </p>
                 <p class="text-sm text-slate-700">Date of creation: 2026.11.27</p>
-                <p class="text-sm text-slate-700">Last Updated: 2026.12.02</p>
-                <p class="text-sm text-slate-700">Version Number: 2.12</p>
+                <p class="text-sm text-slate-700">Last Updated: 2026.12.04</p>
+                <p class="text-sm text-slate-700">Version Number: 2.13</p>
             </section>
             <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-3">
                 <div>
@@ -385,6 +385,14 @@
                 <select id="flashcardTagFilter" onchange="setFlashcardTagFilter(this.value)" aria-label="Filter flash cards by tag" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-700 focus:outline-none focus:border-navy-800">
                     <option value="">All Tags</option>
                 </select>
+                <div class="grid grid-cols-2 rounded-lg bg-slate-100 p-1" role="group" aria-label="Flashcard direction">
+                    <button id="flashcardCaseToHoldingBtn" type="button" onclick="setFlashcardDirection('caseToHolding')" aria-pressed="true" class="px-2 py-2 rounded-md text-xs sm:text-sm font-semibold bg-white text-navy-900 shadow-sm transition">
+                        Case → Holding
+                    </button>
+                    <button id="flashcardHoldingToCaseBtn" type="button" onclick="setFlashcardDirection('holdingToCase')" aria-label="Holding and labels to case name and citation" title="Holding + Labels → Case Name & Citation" aria-pressed="false" class="px-2 py-2 rounded-md text-xs sm:text-sm font-medium text-slate-600 hover:text-navy-900 transition">
+                        Name the Case
+                    </button>
+                </div>
                 <div class="flex gap-2">
                     <select id="flashcardReviewFilter" onchange="setReviewFilter(this.value)" aria-label="Filter flash cards by review status" class="min-w-0 flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-700 focus:outline-none focus:border-navy-800">
                         <option value="all">All Ratings</option>
@@ -1271,6 +1279,7 @@
         let sortOrder = 'newest';
         let reviewFilter = 'all';
         let flashcardTagFilter = '';
+        let flashcardDirection = 'caseToHolding';
         let studyMode = false;
         let revealedCardIds = new Set();
         let formTags = []; // Tags currently staged in the Add/Edit modal
@@ -1614,6 +1623,7 @@
             sortOrder = 'newest';
             reviewFilter = 'all';
             flashcardTagFilter = '';
+            flashcardDirection = 'caseToHolding';
             studyMode = false;
             revealedCardIds.clear();
             currentFlashcardId = null;
@@ -1623,6 +1633,7 @@
             document.getElementById('reviewStatusFilter').value = 'all';
             document.getElementById('flashcardReviewFilter').value = 'all';
             document.getElementById('flashcardTagFilter').value = '';
+            updateFlashcardDirectionButtons();
             document.getElementById('clearSearchBtn').classList.add('hidden');
             document.getElementById('studyModeBanner').classList.add('hidden');
             document.getElementById('studyModeBtn').className = 'flex items-center gap-2 px-2 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-slate-700 bg-navy-800 hover:bg-slate-700 text-slate-100';
@@ -2146,6 +2157,27 @@
             }
             renderAll();
         }
+        function setFlashcardDirection(direction) {
+            if (!['caseToHolding', 'holdingToCase'].includes(direction)) {
+                throw new Error('Invalid flashcard direction');
+            }
+            if (flashcardDirection === direction) return;
+            flashcardDirection = direction;
+            flashcardRevealed = false;
+            updateFlashcardDirectionButtons();
+            if (currentFlashcardId) {
+                renderFlashcard();
+            }
+        }
+        function updateFlashcardDirectionButtons() {
+            const caseToHoldingButton = document.getElementById('flashcardCaseToHoldingBtn');
+            const holdingToCaseButton = document.getElementById('flashcardHoldingToCaseBtn');
+            const isCaseToHolding = flashcardDirection === 'caseToHolding';
+            caseToHoldingButton.setAttribute('aria-pressed', String(isCaseToHolding));
+            holdingToCaseButton.setAttribute('aria-pressed', String(!isCaseToHolding));
+            caseToHoldingButton.className = `px-2 py-2 rounded-md text-xs sm:text-sm font-${isCaseToHolding ? 'semibold bg-white text-navy-900 shadow-sm' : 'medium text-slate-600 hover:text-navy-900'} transition`;
+            holdingToCaseButton.className = `px-2 py-2 rounded-md text-xs sm:text-sm font-${isCaseToHolding ? 'medium text-slate-600 hover:text-navy-900' : 'semibold bg-white text-navy-900 shadow-sm'} transition`;
+        }
         function clearFlashcardFilters() {
             reviewFilter = 'all';
             flashcardTagFilter = '';
@@ -2228,27 +2260,33 @@
                 : currentCase.reviewStatus === 'good'
                     ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold"><i data-lucide="check" class="w-3 h-3"></i>Good</span>'
                     : '';
+            const isReverseFlashcard = flashcardDirection === 'holdingToCase';
+            const showCaseIdentity = !isReverseFlashcard || flashcardRevealed;
+            const showHolding = isReverseFlashcard || flashcardRevealed;
+            const cardPrompt = isReverseFlashcard ? 'Holding + Labels' : 'Case';
 
             container.innerHTML = `
                 <article class="bg-white rounded-2xl border border-slate-200/90 shadow-lg overflow-hidden">
-                    <button onclick="toggleFlashcardReveal()" class="w-full text-left p-6 sm:p-8 focus:outline-none focus:ring-4 focus:ring-inset focus:ring-amber-400/40" aria-expanded="${flashcardRevealed}">
+                    <button onclick="toggleFlashcardReveal()" class="w-full text-left p-6 sm:p-8 focus:outline-none focus:ring-4 focus:ring-inset focus:ring-amber-400/40" aria-expanded="${flashcardRevealed}" aria-label="${flashcardRevealed ? 'Hide answer' : 'Reveal answer'}">
                         <div class="flex items-start justify-between gap-4">
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Case</p>
-                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-2">${escapeHtml(currentCase.name)}</h3>
-                                ${currentCase.citation ? `<p class="text-sm text-slate-500 mt-2">${escapeHtml(currentCase.citation)}</p>` : ''}
-                                ${currentCase.year ? `<p class="text-xs font-semibold text-slate-400 mt-1">${escapeHtml(String(currentCase.year))}</p>` : ''}
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">${showCaseIdentity ? 'Case' : cardPrompt}</p>
+                                ${showCaseIdentity
+                                    ? `<h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-2">${escapeHtml(currentCase.name)}</h3>
+                                       ${currentCase.citation ? `<p class="text-sm text-slate-500 mt-2">${escapeHtml(currentCase.citation)}</p>` : ''}
+                                       ${currentCase.year ? `<p class="text-xs font-semibold text-slate-400 mt-1">${escapeHtml(String(currentCase.year))}</p>` : ''}`
+                                    : `<p class="text-sm text-slate-500 mt-2">${flashcardRevealed ? 'Case revealed' : 'Identify the case from its holding and labels'}</p>`}
                             </div>
                             <i data-lucide="${flashcardRevealed ? 'eye' : 'eye-off'}" class="w-5 h-5 text-amber-600 flex-shrink-0"></i>
                         </div>
                         <div class="mt-5 flex flex-wrap gap-2">${labels}</div>
                         ${reviewStatus ? `<div class="mt-3">${reviewStatus}</div>` : ''}
                         <div class="mt-6 border-t border-slate-200 pt-6">
-                            <p class="text-xs font-semibold uppercase tracking-wider ${flashcardRevealed ? 'text-emerald-700' : 'text-slate-400'}">
-                                ${flashcardRevealed ? 'Facts & Holding' : 'Facts hidden'}
+                            <p class="text-xs font-semibold uppercase tracking-wider ${showHolding ? 'text-emerald-700' : 'text-slate-400'}">
+                                ${showHolding ? (isReverseFlashcard ? 'Holding' : 'Facts & Holding') : 'Facts hidden'}
                             </p>
-                            <div class="mt-3 rounded-xl ${flashcardRevealed ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-100 border border-dashed border-slate-300'} p-5 min-h-28 flex items-center">
-                                ${flashcardRevealed
+                            <div class="mt-3 rounded-xl ${showHolding ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-100 border border-dashed border-slate-300'} p-5 min-h-28 flex items-center">
+                                ${showHolding
                                     ? `<p class="text-sm sm:text-base leading-relaxed text-slate-700">${escapeHtml(currentCase.ratio || 'No facts or holding has been entered for this case.')}</p>`
                                     : `<p class="w-full text-center text-sm font-medium text-slate-500">Click the card to reveal the facts and holding</p>`}
                             </div>
@@ -2270,7 +2308,7 @@
                         </div>
                     ` : ''}
                 </article>
-                <p class="text-center text-xs text-slate-400 mt-4">Click the card to ${flashcardRevealed ? 'hide' : 'reveal'} its facts</p>
+                <p class="text-center text-xs text-slate-400 mt-4">Click the card to ${flashcardRevealed ? 'hide' : 'reveal'} ${isReverseFlashcard ? 'the case name and citation' : 'its facts'}</p>
             `;
             lucide.createIcons();
         }
