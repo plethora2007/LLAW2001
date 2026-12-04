@@ -39,6 +39,53 @@
             }
         }
     </script>
+    <script>
+        (function () {
+            const storageKey = 'llaw2001-theme';
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            let themePreference = 'system';
+
+            try {
+                const savedTheme = localStorage.getItem(storageKey);
+                if (savedTheme === 'dark' || savedTheme === 'light') {
+                    themePreference = savedTheme;
+                }
+            } catch (error) {
+                console.error('Theme preference load error:', error);
+            }
+
+            function applyThemePreference() {
+                const isDark = themePreference === 'dark' ||
+                    (themePreference === 'system' && systemTheme.matches);
+                document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+
+                const button = document.getElementById('themeModeBtn');
+                if (!button) return;
+                const nextTheme = isDark ? 'light' : 'dark';
+                button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+                button.title = `Switch to ${nextTheme} mode`;
+                document.getElementById('themeModeText').textContent =
+                    `${nextTheme.charAt(0).toUpperCase()}${nextTheme.slice(1)} Mode`;
+                document.getElementById('themeModeIcon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+                if (window.lucide) lucide.createIcons();
+            }
+
+            window.toggleColorTheme = function () {
+                themePreference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                applyThemePreference();
+                try {
+                    localStorage.setItem(storageKey, themePreference);
+                } catch (error) {
+                    console.error('Theme preference save error:', error);
+                }
+            };
+            window.updateColorThemeButton = applyThemePreference;
+            systemTheme.addEventListener('change', () => {
+                if (themePreference === 'system') applyThemePreference();
+            });
+            applyThemePreference();
+        })();
+    </script>
     <style>
         /* Custom subtle scrollbars and smooth transitions */
         ::-webkit-scrollbar {
@@ -64,71 +111,72 @@
             filter: blur(0);
             user-select: text;
         }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                color-scheme: dark;
-            }
-            body.bg-paper {
-                background-color: #0f172a !important;
-                color: #e2e8f0 !important;
-            }
-            [class~="bg-white"] {
-                background-color: #1e293b !important;
-            }
-            [class~="bg-white/70"] {
-                background-color: rgba(15, 23, 42, 0.85) !important;
-            }
-            [class~="bg-slate-50"],
-            [class~="bg-slate-50/90"] {
-                background-color: #1e293b !important;
-            }
-            [class~="bg-slate-100"],
-            [class~="bg-slate-100/80"] {
-                background-color: #334155 !important;
-            }
-            [class~="bg-slate-200"] {
-                background-color: #475569 !important;
-            }
-            [class~="text-ink"],
-            [class~="text-navy-900"],
-            [class~="text-navy-800"],
-            [class~="text-slate-900"] {
-                color: #f8fafc !important;
-            }
-            [class~="text-slate-800"],
-            [class~="text-slate-700"],
-            [class~="text-slate-600"] {
-                color: #cbd5e1 !important;
-            }
-            [class~="text-slate-500"],
-            [class~="text-slate-400"] {
-                color: #94a3b8 !important;
-            }
-            [class~="text-indigo-700"],
-            [class~="text-indigo-800"] {
-                color: #a5b4fc !important;
-            }
-            [class~="text-amber-700"],
-            [class~="text-amber-800"] {
-                color: #fcd34d !important;
-            }
-            [class~="text-navy-900"][class~="bg-amber-500"],
-            [class~="text-navy-900"][class~="hover:bg-amber-400"]:hover {
-                color: #0f2542 !important;
-            }
-            [class~="border-slate-100"],
-            [class~="border-slate-200"],
-            [class~="border-slate-200/70"],
-            [class~="border-slate-200/90"],
-            [class~="border-slate-300"] {
-                border-color: #475569 !important;
-            }
-            ::-webkit-scrollbar-thumb {
-                background: #475569;
-            }
-            ::-webkit-scrollbar-thumb:hover {
-                background: #64748b;
-            }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+        }
+        :root[data-theme="light"] {
+            color-scheme: light;
+        }
+        [data-theme="dark"] body.bg-paper {
+            background-color: #0f172a !important;
+            color: #e2e8f0 !important;
+        }
+        [data-theme="dark"] [class~="bg-white"] {
+            background-color: #1e293b !important;
+        }
+        [data-theme="dark"] [class~="bg-white/70"] {
+            background-color: rgba(15, 23, 42, 0.85) !important;
+        }
+        [data-theme="dark"] [class~="bg-slate-50"],
+        [data-theme="dark"] [class~="bg-slate-50/90"] {
+            background-color: #1e293b !important;
+        }
+        [data-theme="dark"] [class~="bg-slate-100"],
+        [data-theme="dark"] [class~="bg-slate-100/80"] {
+            background-color: #334155 !important;
+        }
+        [data-theme="dark"] [class~="bg-slate-200"] {
+            background-color: #475569 !important;
+        }
+        [data-theme="dark"] [class~="text-ink"],
+        [data-theme="dark"] [class~="text-navy-900"],
+        [data-theme="dark"] [class~="text-navy-800"],
+        [data-theme="dark"] [class~="text-slate-900"] {
+            color: #f8fafc !important;
+        }
+        [data-theme="dark"] [class~="text-slate-800"],
+        [data-theme="dark"] [class~="text-slate-700"],
+        [data-theme="dark"] [class~="text-slate-600"] {
+            color: #cbd5e1 !important;
+        }
+        [data-theme="dark"] [class~="text-slate-500"],
+        [data-theme="dark"] [class~="text-slate-400"] {
+            color: #94a3b8 !important;
+        }
+        [data-theme="dark"] [class~="text-indigo-700"],
+        [data-theme="dark"] [class~="text-indigo-800"] {
+            color: #a5b4fc !important;
+        }
+        [data-theme="dark"] [class~="text-amber-700"],
+        [data-theme="dark"] [class~="text-amber-800"] {
+            color: #fcd34d !important;
+        }
+        [data-theme="dark"] [class~="text-navy-900"][class~="bg-amber-500"],
+        [data-theme="dark"] [class~="text-navy-900"][class~="hover:bg-amber-400"]:hover {
+            color: #0f2542 !important;
+        }
+        [data-theme="dark"] [class~="border-slate-100"],
+        [data-theme="dark"] [class~="border-slate-200"],
+        [data-theme="dark"] [class~="border-slate-200/70"],
+        [data-theme="dark"] [class~="border-slate-200/90"],
+        [data-theme="dark"] [class~="border-slate-300"] {
+            border-color: #475569 !important;
+        }
+        [data-theme="dark"] ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
         }
     </style>
 </head>
@@ -221,7 +269,7 @@
             <p id="passwordUpdateMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
         </section>
         </div>
-        <p class="mt-4 text-center text-xs text-slate-400">Version 3.1</p>
+        <p class="mt-4 text-center text-xs text-slate-400">Version 3.2</p>
         <nav aria-label="Legal" class="mt-3 flex justify-center gap-5 text-xs">
             <a href="terms.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Terms and Conditions</a>
             <a href="disclaimer.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Disclaimer</a>
@@ -255,6 +303,10 @@
                 <button id="studyModeBtn" onclick="toggleStudyMode()" aria-label="Toggle case study mode" class="flex items-center gap-2 px-2 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-slate-700 bg-navy-800 hover:bg-slate-700 text-slate-100" title="Hide case holdings to test your recall">
                     <i data-lucide="eye-off" id="studyModeIcon" class="w-4 h-4 text-amber-400"></i>
                     <span id="studyModeText" class="hidden sm:inline">Flashcard Mode: Off</span>
+                </button>
+                <button id="themeModeBtn" type="button" onclick="toggleColorTheme()" aria-label="Switch to dark mode" title="Switch to dark mode" class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-navy-800 hover:bg-slate-700 text-slate-100 transition">
+                    <i data-lucide="moon" id="themeModeIcon" class="w-4 h-4 text-amber-300"></i>
+                    <span id="themeModeText" class="hidden sm:inline">Dark Mode</span>
                 </button>
                 <!-- Add Single Case CTA -->
                 <button onclick="openCaseModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-navy-900 shadow-sm transition-colors">
@@ -373,8 +425,8 @@
                     Number of live accounts: Loading...
                 </p>
                 <p class="text-sm text-slate-700">Date of creation: 2026.11.27</p>
-                <p class="text-sm text-slate-700">Last Updated: 2026.12.01</p>
-                <p class="text-sm text-slate-700">Version Number: 3.1</p>
+                <p class="text-sm text-slate-700">Last Updated: 2026.12.04</p>
+                <p class="text-sm text-slate-700">Version Number: 3.2</p>
             </section>
             <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-3">
                 <div>
@@ -3084,6 +3136,7 @@
         }
         // Initialize on load
         window.addEventListener('DOMContentLoaded', () => {
+            updateColorThemeButton();
             initializeAuth().catch(error => {
                 console.error('Authentication initialization error:', error);
                 showAuthMessage('Could not initialize authentication. Please reload and try again.');
