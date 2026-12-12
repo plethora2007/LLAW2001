@@ -1,6 +1,6 @@
 # LLAW2001 Required Cases
 
-Version 3.1 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
+Version 3.4 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
 
 **Live site:** https://plethora2007.github.io/LLAW2001/
 
@@ -17,6 +17,7 @@ Version 3.1 of a mobile-friendly study app for the LLAW2001 required cases. The 
 - Read the app's Terms and Conditions and Disclaimer from the footer.
 - Responsive layouts for phones and desktop screens.
 - Follow the device's light or dark appearance by default, with a persistent manual theme toggle.
+- Countdown to exam date.
 
 ## Run and deploy
 
