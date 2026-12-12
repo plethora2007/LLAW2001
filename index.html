@@ -279,7 +279,7 @@
             <p id="passwordUpdateMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
         </section>
         </div>
-        <p class="mt-4 text-center text-xs text-slate-400">Version 3.2</p>
+        <p class="mt-4 text-center text-xs text-slate-400">Version 3.3</p>
         <nav aria-label="Legal" class="mt-3 flex justify-center gap-5 text-xs">
             <a href="terms.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Terms and Conditions</a>
             <a href="disclaimer.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Disclaimer</a>
@@ -348,6 +348,34 @@
                 <!-- Progress toward the exam case goal -->
                 <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
                     <div id="examProgressBar" class="bg-navy-800 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+            <!-- Countdown to the Exam -->
+            <div class="bg-navy-900 rounded-xl border border-navy-800 p-4 shadow-sm text-white">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-300"></i>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Exam Countdown</span>
+                    </div>
+                    <span class="text-[11px] font-medium text-slate-300">15 Dec · 14:30 HKT</span>
+                </div>
+                <div id="examCountdown" class="grid grid-cols-4 gap-2" role="timer" aria-live="polite" aria-label="Time until the exam">
+                    <div class="rounded-lg bg-white/10 border border-white/10 px-1 py-2 text-center">
+                        <span id="countdownDays" class="block font-serif text-2xl font-bold text-amber-300 tabular-nums">0</span>
+                        <span class="block mt-0.5 text-[10px] uppercase tracking-wider text-slate-300">Days</span>
+                    </div>
+                    <div class="rounded-lg bg-white/10 border border-white/10 px-1 py-2 text-center">
+                        <span id="countdownHours" class="block font-serif text-2xl font-bold text-amber-300 tabular-nums">00</span>
+                        <span class="block mt-0.5 text-[10px] uppercase tracking-wider text-slate-300">Hours</span>
+                    </div>
+                    <div class="rounded-lg bg-white/10 border border-white/10 px-1 py-2 text-center">
+                        <span id="countdownMinutes" class="block font-serif text-2xl font-bold text-amber-300 tabular-nums">00</span>
+                        <span class="block mt-0.5 text-[10px] uppercase tracking-wider text-slate-300">Minutes</span>
+                    </div>
+                    <div class="rounded-lg bg-white/10 border border-white/10 px-1 py-2 text-center">
+                        <span id="countdownSeconds" class="block font-serif text-2xl font-bold text-amber-300 tabular-nums">00</span>
+                        <span class="block mt-0.5 text-[10px] uppercase tracking-wider text-slate-300">Seconds</span>
+                    </div>
                 </div>
             </div>
             <!-- Label Directory Card -->
@@ -435,8 +463,8 @@
                     Number of live accounts: Loading...
                 </p>
                 <p class="text-sm text-slate-700">Date of creation: 2026.11.27</p>
-                <p class="text-sm text-slate-700">Last Updated: 2026.12.04</p>
-                <p class="text-sm text-slate-700">Version Number: 3.2</p>
+                <p class="text-sm text-slate-700">Last Updated: 2026.12.12</p>
+                <p class="text-sm text-slate-700">Version Number: 3.3</p>
             </section>
             <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-3">
                 <div>
@@ -3134,6 +3162,36 @@
                 .replace(/'/g, "\\'")
                 .replace(/"/g, '&quot;');
         }
+        function updateExamCountdown() {
+            const examDate = new Date('2026-12-15T14:30:00+08:00');
+            const remainingMs = examDate.getTime() - Date.now();
+            const countdown = document.getElementById('examCountdown');
+            if (!countdown) return;
+
+            if (remainingMs <= 0) {
+                document.getElementById('countdownDays').textContent = '0';
+                document.getElementById('countdownHours').textContent = '00';
+                document.getElementById('countdownMinutes').textContent = '00';
+                document.getElementById('countdownSeconds').textContent = '00';
+                countdown.setAttribute('aria-label', 'The exam has started');
+                return;
+            }
+
+            const remainingSeconds = Math.floor(remainingMs / 1000);
+            const days = Math.floor(remainingSeconds / 86400);
+            const hours = Math.floor((remainingSeconds % 86400) / 3600);
+            const minutes = Math.floor((remainingSeconds % 3600) / 60);
+            const seconds = remainingSeconds % 60;
+
+            document.getElementById('countdownDays').textContent = String(days);
+            document.getElementById('countdownHours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('countdownMinutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('countdownSeconds').textContent = String(seconds).padStart(2, '0');
+            countdown.setAttribute(
+                'aria-label',
+                `${days} days, ${hours} hours, ${minutes} minutes, and ${seconds} seconds until the exam`
+            );
+        }
         let toastTimeout = null;
         function showToast(msg) {
             const toast = document.getElementById('toastNotification');
@@ -3147,6 +3205,8 @@
         // Initialize on load
         window.addEventListener('DOMContentLoaded', () => {
             updateColorThemeButton();
+            updateExamCountdown();
+            setInterval(updateExamCountdown, 1000);
             initializeAuth().catch(error => {
                 console.error('Authentication initialization error:', error);
                 showAuthMessage('Could not initialize authentication. Please reload and try again.');
