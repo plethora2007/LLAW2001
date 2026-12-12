@@ -1,4 +1,4 @@
-# LLAW2001 Required Cases
+# LLAW2001 Case Bank
 
 Version 3.4 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
 
