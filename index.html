@@ -724,7 +724,7 @@
                         <option value="notRatedOrAgain">Not Rated / Again</option>
                         <option value="good">Good</option>
                     </select>
-                    <button onclick="nextRandomCase()" class="flex flex-1 items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold bg-navy-900 hover:bg-navy-800 text-white transition sm:flex-none sm:px-4">
+                    <button onclick="nextRandomCase()" aria-keyshortcuts="ArrowRight" class="flex flex-1 items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold bg-navy-900 hover:bg-navy-800 text-white transition sm:flex-none sm:px-4">
                         <i data-lucide="shuffle" class="w-4 h-4"></i>
                         <span class="sm:hidden">Next Case</span>
                         <span class="hidden sm:inline">Next Random Case</span>
@@ -2648,21 +2648,28 @@
             flashcardRevealed = !flashcardRevealed;
             renderFlashcard();
         }
-        function revealFlashcardWithSpace(event) {
-            if (event.code !== 'Space' && event.key !== ' ') return;
+        function handleFlashcardKeyboard(event) {
+            const isSpace = event.code === 'Space' || event.key === ' ';
+            const isNextCase = event.key === 'ArrowRight';
+            if (!isSpace && !isNextCase) return;
             if (event.repeat) return;
 
             const flashcardPage = document.getElementById('flashcardPage');
             if (!flashcardPage || flashcardPage.classList.contains('hidden')) return;
 
             const target = event.target;
-            if (target instanceof Element &&
-                target.closest('input, textarea, select, button, a, [contenteditable="true"]')) {
+            if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) {
                 return;
             }
 
-            event.preventDefault();
-            toggleFlashcardReveal();
+            if (isSpace) {
+                if (target instanceof Element && target.closest('button, a')) return;
+                event.preventDefault();
+                toggleFlashcardReveal();
+            } else {
+                event.preventDefault();
+                nextRandomCase();
+            }
         }
         function renderFlashcard() {
             const container = document.getElementById('flashcardContainer');
@@ -2730,7 +2737,7 @@
                         </div>
                     ` : ''}
                 </article>
-                <p class="text-center text-xs text-slate-400 mt-4">Click the card or press <kbd class="rounded border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-semibold text-slate-600">Space</kbd> to ${flashcardRevealed ? 'hide' : 'reveal'} ${isReverseFlashcard ? 'the case name and citation' : 'its facts'}</p>
+                <p class="text-center text-xs text-slate-400 mt-4">Click the card or press <kbd class="rounded border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-semibold text-slate-600">Space</kbd> to ${flashcardRevealed ? 'hide' : 'reveal'} ${isReverseFlashcard ? 'the case name and citation' : 'its facts'}. Press <kbd class="rounded border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-semibold text-slate-600">→</kbd> for the next case.</p>
             `;
             lucide.createIcons();
         }
@@ -3470,7 +3477,7 @@
         }
         // Initialize on load
         window.addEventListener('DOMContentLoaded', () => {
-            document.addEventListener('keydown', revealFlashcardWithSpace);
+            document.addEventListener('keydown', handleFlashcardKeyboard);
             updateColorThemeButton();
             updateExamCountdown();
             setInterval(updateExamCountdown, 1000);
