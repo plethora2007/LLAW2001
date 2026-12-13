@@ -2661,10 +2661,8 @@
                 return;
             }
 
-            if (!flashcardRevealed) {
-                event.preventDefault();
-                toggleFlashcardReveal();
-            }
+            event.preventDefault();
+            toggleFlashcardReveal();
         }
         function renderFlashcard() {
             const container = document.getElementById('flashcardContainer');
