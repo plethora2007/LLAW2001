@@ -248,7 +248,7 @@
         <section id="passwordResetPanel" class="hidden w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8">
             <div class="text-center mb-6">
                 <h1 class="font-serif text-2xl font-bold text-navy-900">Reset your password</h1>
-                <p class="text-sm text-slate-500 mt-1">Enter your account email and we’ll send you a password reset link.</p>
+                <p class="text-sm text-slate-500 mt-1">Enter your account email and weâ€™ll send you a password reset link.</p>
             </div>
             <form onsubmit="requestPasswordReset(event)" class="space-y-4">
                 <div>
@@ -279,7 +279,7 @@
             <p id="passwordUpdateMessage" role="status" aria-live="polite" class="hidden text-sm mt-4 rounded-lg px-3 py-2"></p>
         </section>
         </div>
-        <p class="mt-4 text-center text-xs text-slate-400">Version 3.4</p>
+        <p class="mt-4 text-center text-xs text-slate-400">Version 3.5</p>
         <nav aria-label="Legal" class="mt-3 flex justify-center gap-5 text-xs">
             <a href="terms.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Terms and Conditions</a>
             <a href="disclaimer.html" class="font-medium text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Disclaimer</a>
@@ -357,7 +357,7 @@
                         <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-300"></i>
                         <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Exam Countdown</span>
                     </div>
-                    <span class="text-[11px] font-medium text-slate-300">15 Dec · 14:30 HKT</span>
+                    <span class="text-[11px] font-medium text-slate-300">15 Dec Â· 14:30 HKT</span>
                 </div>
                 <div id="examCountdown" class="grid grid-cols-4 gap-2" role="timer" aria-live="polite" aria-label="Time until the exam">
                     <div class="rounded-lg bg-white/10 border border-white/10 px-1 py-2 text-center">
@@ -463,8 +463,8 @@
                     Number of live accounts: Loading...
                 </p>
                 <p class="text-sm text-slate-700">Date of creation: 2026.11.27</p>
-                <p class="text-sm text-slate-700">Last Updated: 2026.12.12</p>
-                <p class="text-sm text-slate-700">Version Number: 3.4</p>
+                <p class="text-sm text-slate-700">Last Updated: 2026.12.13</p>
+                <p class="text-sm text-slate-700">Version Number: 3.5</p>
             </section>
             <section class="bg-white rounded-xl border border-slate-200/90 p-4 shadow-sm space-y-3">
                 <div>
@@ -497,7 +497,7 @@
                     </select>
                     <select id="sortSelect" onchange="handleSort(this.value)" aria-label="Sort cases" class="w-full min-w-0 sm:w-auto px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:border-navy-800">
                         <option value="newest">Recently Added</option>
-                        <option value="alpha">Case Name (A–Z)</option>
+                        <option value="alpha">Case Name (Aâ€“Z)</option>
                         <option value="yearDesc">Year (Newest First)</option>
                         <option value="yearAsc">Year (Oldest First)</option>
                     </select>
@@ -543,9 +543,9 @@
                 </select>
                 <div class="grid grid-cols-2 rounded-lg bg-slate-100 p-1" role="group" aria-label="Flashcard direction">
                     <button id="flashcardCaseToHoldingBtn" type="button" onclick="setFlashcardDirection('caseToHolding')" aria-pressed="true" class="px-2 py-2 rounded-md text-xs sm:text-sm font-semibold bg-white text-navy-900 shadow-sm transition">
-                        Case → Holding
+                        Case â†’ Holding
                     </button>
-                    <button id="flashcardHoldingToCaseBtn" type="button" onclick="setFlashcardDirection('holdingToCase')" aria-label="Holding and labels to case name and citation" title="Holding + Labels → Case Name & Citation" aria-pressed="false" class="px-2 py-2 rounded-md text-xs sm:text-sm font-medium text-slate-600 hover:text-navy-900 transition">
+                    <button id="flashcardHoldingToCaseBtn" type="button" onclick="setFlashcardDirection('holdingToCase')" aria-label="Holding and labels to case name and citation" title="Holding + Labels â†’ Case Name & Citation" aria-pressed="false" class="px-2 py-2 rounded-md text-xs sm:text-sm font-medium text-slate-600 hover:text-navy-900 transition">
                         Name the Case
                     </button>
                 </div>
@@ -595,7 +595,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Citation / Court</label>
-                        <input type="text" id="caseCitationInput" placeholder="e.g., (1999) 2 HKCFAR 4 • CFA" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">
+                        <input type="text" id="caseCitationInput" placeholder="e.g., (1999) 2 HKCFAR 4 â€¢ CFA" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Year</label>
@@ -670,19 +670,23 @@
         });
     </script>
 
-    <script type="application/json" id="defaultCasesData">[
+    <script type="application/json" id="defaultCasesData">
+[
   {
     "id": "hkcon-47",
     "name": "Kong Yunming v Director of Social Welfare (2013)",
     "citation": "(2013) 16 HKCFAR 950 • Court of Final Appeal",
     "year": 2013,
     "labels": [
-      "Right to Social Welfare",
-      "Basic Law Art. 36",
-      "Basic Law Art. 145",
-      "Proportionality Test"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Fails Rational Connection",
+      "Right: Equality (BL 25 / BOR 22)",
+      "Right: Social Welfare & Property (BL 36/105/145)",
+      "Doctrine: Theme of Continuity",
+      "Context: Socio-Economic & Resource Allocation"
     ],
-    "ratio": "Struck down the 2004 policy increasing the residence requirement for Comprehensive Social Security Assistance (CSSA) from one year to seven years as an unconstitutional restriction on the right to social welfare under Basic Law Art. 36 read with Art. 145, failing the rational connection and proportionality tests.",
+    "ratio": "Struck down the 2004 policy increasing the residence requirement for Comprehensive Social Security Assistance (CSSA) from one year to seven years as an unconstitutional restriction on the right to social welfare under Basic Law Art. 36 read with Art. 145, failing the rational connection and proportionality tests.\n\n[Right to social welfare & Right to equality]\n1. Challenge to government policy that persons residing in Hong Kong for fewer than seven years did not qualify for CSSA (which since 1971/1993 required one year of residence before being changed in 2004).\n2. Applied the proportionality test to an autonomous Basic Law right: BL 36 and BL 145 read together mean that the social welfare benefits Hong Kong residents enjoyed immediately before the 1997 handover in accordance with prevailing laws or policies are constitutionally protected (covering the one-year, not seven-year, residence requirement).\n3. The restriction was not rationally connected with the legitimate aim of curbing welfare spending or ensuring the sustainability of the social security system (saving money is not in itself a legitimate aim without considering the purpose and effect of the cut; actual savings were modest and lacked evidence).\n4. (Bokhary NPJ concurring) On the right to equality, the departure from equality brought about by the 7-year residence requirement could not be justified.",
+    "reviewStatus": "again",
     "isSample": false,
     "createdAt": 1795751979315
   },
@@ -692,13 +696,16 @@
     "citation": "(2023) 26 HKCFAR 385 • Court of Final Appeal",
     "year": 2023,
     "labels": [
-      "Right to Privacy",
-      "BOR Art. 14",
-      "Same-Sex Marriage",
-      "Positive Obligation",
-      "Basic Law Art. 37"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Fails Rational Connection",
+      "Proportionality: Strict / Reasonable Necessity",
+      "Right: Equality (BL 25 / BOR 22)",
+      "Right: Privacy & Marriage (BL 37 / BOR 14 & 19)",
+      "Doctrine: Lex Specialis & Positive Obligations",
+      "Context: Sexual Orientation & Gender Identity"
     ],
-    "ratio": "Held unanimously that Basic Law Art. 37 limits the constitutional right to marry to heterosexual couples, and lex specialis precludes reading same-sex marriage into general equality clauses. However, held by majority (3:2) that the Government is under a positive obligation under BOR Art. 14 (right to privacy) to establish an alternative legal framework recognizing same-sex partnerships.",
+    "ratio": "Held unanimously that Basic Law Art. 37 limits the constitutional right to marry to heterosexual couples, and lex specialis precludes reading same-sex marriage into general equality clauses. However, held by majority (3:2) that the Government is under a positive obligation under BOR Art. 14 (right to privacy) to establish an alternative legal framework recognizing same-sex partnerships.\n\n[Right of equality | Right to privacy | Right to marry]\n1. X, legally married to another man in New York, challenged s. 40 of the Marriage Ordinance (Cap. 181) and s. 20(1)(d) of the Matrimonial Causes Ordinance (Cap. 179) defining marriage as between a man and a woman, and the absence of official recognition of same-sex relationships alternative to marriage.\n2. The constitutional right to marry (BL 37 / BOR 19(2)) does not include same-sex marriage; lex specialis prevented BL 25 and BOR 22 from widening that right.\n3. X's claim for an alternative legal framework under BOR 14 (right to privacy) did not seek identical benefits to opposite-sex marriage, so lex specialis did not apply. BOR 14 imposed a positive obligation on the Government to provide at least a 'core' of rights establishing a legal framework recognizing same-sex relationships and defining their main incidents.\n4. Non-recognition was unjustified: protecting the uniqueness and tradition of heterosexual marriage was circular and not rationally connected with refusing to recognize same-sex unions that are not 'marriages by another name'.\n5. Relief: Declared the Government in violation of its positive obligation under BOR 14, suspended the declaration for two years from the date of the Order, and granted liberty to apply.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751969315
   },
@@ -708,13 +715,14 @@
     "citation": "(2019) 22 HKCFAR 127 • Court of Final Appeal",
     "year": 2019,
     "labels": [
-      "Equality Before Law",
-      "Sexual Orientation",
-      "Basic Law Art. 25",
-      "BOR Art. 22",
-      "Proportionality Test"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Fails Rational Connection",
+      "Proportionality: Strict / Reasonable Necessity",
+      "Right: Equality (BL 25 / BOR 22)",
+      "Context: Sexual Orientation & Gender Identity"
     ],
-    "ratio": "Held that denying spousal employment benefits and joint tax assessment to a civil servant in a legally recognized overseas same-sex marriage constituted unlawful discrimination on the ground of sexual orientation. Protecting the traditional institution of heterosexual marriage had no rational connection to denying financial and tax benefits to same-sex couples.",
+    "ratio": "Held that denying spousal employment benefits and joint tax assessment to a civil servant in a legally recognized overseas same-sex marriage constituted unlawful discrimination on the ground of sexual orientation. Protecting the traditional institution of heterosexual marriage had no rational connection to denying financial and tax benefits to same-sex couples.\n\n[Right of equality]\n1. Government policy denied overseas registered same-sex partners spousal benefits for civil servants and joint assessment of tax liability.\n2. Comparators: Same-sex married couples and opposite-sex married couples (and potentially civil partnerships) are in relevantly similar situations; differential treatment required justification.\n3. Legitimate aim: Protecting core rights unique to marriage (rejected in QT) and upholding prevailing community views on marriage (rejected in W) were not legitimate aims, though protecting the 'traditional family' constituted by heterosexual marriage was a legitimate aim.\n4. Rational connection: Denying financial and tax benefits to same-sex spouses is not rationally connected to protecting or encouraging opposite-sex marriage.\n5. Steps 3 and 4 were unnecessary to decide, though the Court noted it would have applied the reasonable necessity standard.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751959315
   },
@@ -724,12 +732,14 @@
     "citation": "(2018) 21 HKCFAR 324 • Court of Final Appeal",
     "year": 2018,
     "labels": [
-      "Equality and Non-Discrimination",
-      "Sexual Orientation",
-      "Justification Test",
-      "Immigration Policy"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Fails Rational Connection",
+      "Proportionality: Strict / Reasonable Necessity",
+      "Right: Equality (BL 25 / BOR 22)",
+      "Context: Sexual Orientation & Gender Identity"
     ],
-    "ratio": "Held that the Director of Immigration's refusal to grant a dependant visa to a same-sex civil partner constituted unjustified indirect discrimination on grounds of sexual orientation. Rejected the 'core rights and obligations' exclusion, holding that any differential treatment of comparable situations requires objective justification under the four-step proportionality test.",
+    "ratio": "Held that the Director of Immigration's refusal to grant a dependant visa to a same-sex civil partner constituted unjustified indirect discrimination on grounds of sexual orientation. Rejected the 'core rights and obligations' exclusion, holding that any differential treatment of comparable situations requires objective justification under the four-step proportionality test.\n\n[Right of equality]\n1. QT, a UK national in an English same-sex civil partnership with SS (who held a Hong Kong employment visa), was refused a dependant visa because the policy restricted spousal dependants to monogamous opposite-sex marriages.\n2. Distinguished three types of discrimination: direct discrimination, indirect discrimination (where a measure has a de facto disproportionately prejudicial effect on a particular group), and Thlimmenos discrimination (failure to treat different situations differently to correct inequality).\n3. Rejected the Court of Appeal's 'core rights and obligations' approach: marital status cannot presumptively exclude discrimination; any differential treatment between comparable situations requires objective justification.\n4. Where differential treatment is based on a suspect ground including sexual orientation, the Government's margin of discretion is narrowed and 'particularly severe scrutiny' applies, requiring very weighty reasons.\n5. Failed Step 2 (rational connection): excluding same-sex civil partners was not rationally connected to strict immigration control or attracting foreign talent, constituting unjustified indirect discrimination.",
+    "reviewStatus": "again",
     "isSample": false,
     "createdAt": 1795751949315
   },
@@ -739,13 +749,13 @@
     "citation": "(2013) 16 HKCFAR 112 • Court of Final Appeal",
     "year": 2013,
     "labels": [
-      "Right to Marry",
-      "Basic Law Art. 37",
-      "BOR Art. 19(2)",
-      "Transgender Rights",
-      "Living Instrument"
+      "Proportionality: Essence of the Right Impaired",
+      "Right: Privacy & Marriage (BL 37 / BOR 14 & 19)",
+      "Interpretation: Purposive & Living Instrument",
+      "Context: Sexual Orientation & Gender Identity"
     ],
-    "ratio": "Held that restricting marriage under the Marriage Ordinance to biological sex at birth violated a post-operative male-to-female transsexual woman's constitutional right to marry under Basic Law Art. 37 and BOR Art. 19(2). Applying a living-instrument approach, the Court declared that 'woman' and 'female' must be construed to include a post-operative transsexual woman.",
+    "ratio": "Held that restricting marriage under the Marriage Ordinance to biological sex at birth violated a post-operative male-to-female transsexual woman's constitutional right to marry under Basic Law Art. 37 and BOR Art. 19(2). Applying a living-instrument approach, the Court declared that 'woman' and 'female' must be construed to include a post-operative transsexual woman.\n\n[Right to marry]\n1. W, a post-operative male-to-female transsexual woman, was refused permission to marry her male partner because she did not qualify as a 'woman' by biological criteria at birth under s. 40 of the Marriage Ordinance.\n2. While the Marriage Ordinance could not be construed via ordinary interpretation to include transsexual women, applying a living-instrument approach meant procreation is no longer essential to marriage in modern multi-cultural Hong Kong.\n3. Preventing W from marrying at all impaired the very essence of the right to marry under BL 37 and BOR 19(2) and was unconstitutional, as strictly biological criteria ignore psychological and social elements of sexual identity.\n4. On social consensus: while societal changes can support a generous interpretation of rights, the absence of majority consensus cannot be relied upon to deny recognition of minority rights.\n5. Relief: Suspended the declaration for 12 months for legislative amendment; after LegCo voted down the Government's bill, the Court's remedial interpretation took effect.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751939315
   },
@@ -755,13 +765,13 @@
     "citation": "(2012) 15 HKCFAR 409 • Court of Final Appeal",
     "year": 2012,
     "labels": [
-      "Equality Before Law",
-      "Basic Law Art. 25",
-      "BOR Art. 22",
-      "Margin of Appreciation",
-      "Socio-Economic Policy"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Manifestly Without Reasonable Foundation",
+      "Right: Equality (BL 25 / BOR 22)",
+      "Context: Socio-Economic & Resource Allocation"
     ],
-    "ratio": "Upheld higher obstetric fees charged to non-resident Mainland women giving birth in public hospitals. Held that in matters of socio-economic policy and allocation of limited public funds (not involving core suspect grounds like race or sex), courts accord a wide margin of appreciation and will only intervene if the differential treatment is 'manifestly without reasonable foundation'.",
+    "ratio": "Upheld higher obstetric fees charged to non-resident Mainland women giving birth in public hospitals. Held that in matters of socio-economic policy and allocation of limited public funds (not involving core suspect grounds like race or sex), courts accord a wide margin of appreciation and will only intervene if the differential treatment is 'manifestly without reasonable foundation'.\n\n[Residence status]\n1. Challenge to the policy charging non-eligible persons (NEPs), specifically Mainland women married to Hong Kong permanent resident husbands (A2 group), substantially higher obstetric fees than eligible persons (EPs).\n2. At the rights definition stage, A2 women were in a comparable situation to EPs because both bore children of Hong Kong resident fathers who became permanent residents at birth and formed part of a family unit centered in Hong Kong.\n3. At the justification stage, in socio-economic policies involving healthcare and allocation of scarce public funds, courts grant a wide margin of discretion and apply the 'manifestly without reasonable foundation' standard at Step 3 (whereas core suspect grounds attract 'intense' scrutiny). Drawing the line at residential status was clear, convenient to administer, and within the spectrum of reasonableness.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751929315
   },
@@ -771,12 +781,12 @@
     "citation": "(2024) 27 HKCFAR 71 • Court of Final Appeal",
     "year": 2024,
     "labels": [
-      "Freedom of Assembly",
-      "Collateral Challenge",
-      "Public Order Ordinance",
-      "Rule of Law"
+      "Proportionality: 4-Step / General",
+      "Right: Freedom of Assembly (BL 27 / BOR 17)",
+      "Jurisdiction: Collateral Attack & Ouster Clauses"
     ],
-    "ratio": "Allowed the defendant's appeal against conviction for inciting participation in a prohibited public meeting. Held by majority that a defendant charged with an offence predicated on a police prohibition order under the Public Order Ordinance is entitled to raise a collateral challenge to the constitutional and administrative validity of that prohibition order as a defence at trial.",
+    "ratio": "Allowed the defendant's appeal against conviction for inciting participation in a prohibited public meeting. Held by majority that a defendant charged with an offence predicated on a police prohibition order under the Public Order Ordinance is entitled to raise a collateral challenge to the constitutional and administrative validity of that prohibition order as a defence at trial.\n\n[Freedom of Assembly | [2024] HKCFA 2]\n1. The Police Commissioner prohibited a proposed public meeting notified by the Alliance; D (not a member of the Alliance) urged people to gather anyway and was convicted of inciting others to knowingly take part in an unauthorized assembly.\n2. Distinguished between: (i) a non-constitutional collateral attack (e.g. ultra vires, procedural unfairness, Wednesbury unreasonableness), which carries a strong presumption of availability unless excluded by statutory construction where the order was directed specifically at the defendant; and (ii) a constitutional challenge, which cannot be precluded by statutory construction because constitutional rights are entrenched by the Basic Law.\n3. Because the lawfulness of the Prohibition was an essential element of the offence, D could raise both challenges as a defence.\n4. On the merits, the collateral attack under s. 9(4) of the Public Order Ordinance failed (the Commissioner was not under a positive duty to proactively devise conditions, only to consider whether specified interests could be met by conditions), and the constitutional challenge failed because the prohibition pursued the legitimate aim of protecting public health under BOR 17 and satisfied proportionality.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751919315
   },
@@ -786,12 +796,15 @@
     "citation": "(2017) 20 HKCFAR 425 • Court of Final Appeal",
     "year": 2017,
     "labels": [
-      "Freedom of Expression",
-      "Basic Law Art. 27",
-      "Legislative Council",
-      "Proportionality Test"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Strict / Reasonable Necessity",
+      "Proportionality: Prescribed by Law (Satisfied)",
+      "Proportionality: Ordre Public (Legitimate Aim)",
+      "Right: Freedom of Expression (BL 27 / BOR 16)",
+      "Institution: LegCo & Separation of Powers"
     ],
-    "ratio": "Upheld convictions for contravening administrative instructions regulating conduct in the LegCo public gallery. Held that while Basic Law Art. 27 and BOR Art. 16 apply within the LegCo premises, the public gallery is not a public forum for protests, and restrictions preserving order and dignity in legislative proceedings are constitutional.",
+    "ratio": "Upheld convictions for contravening administrative instructions regulating conduct in the LegCo public gallery. Held that while Basic Law Art. 27 and BOR Art. 16 apply within the LegCo premises, the public gallery is not a public forum for protests, and restrictions preserving order and dignity in legislative proceedings are constitutional.\n\n[BL 27 | BOR 16 | Freedom of Expression]\n1. Upheld ss. 11 ('shall behave in an orderly manner') and 12 (banning display of signs, messages, or banners in press or public galleries) of the Administrative Instructions.\n2. Engagement of right: A challenger need not show that the expression promoted underlying free-speech rationales, and freedom of expression encompasses the location of its exercise even in areas not open to the general public (though obiter, on private property, private property rights weigh heavily against access).\n3. Legal certainty: 'Behave in an orderly manner' in s. 11 is sufficiently certain when construed in context; s. 12 is not a blanket ban on all displays, only those entailing a risk of disorder or disturbing LegCo sittings and observers' rights.\n4. Proportionality: Pursued the legitimate aims of respecting others' rights and protecting public order (ordre public), which includes safeguarding the proper functioning of the legislature; rationally connected; limited in scope to press/public galleries; and struck a fair balance.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751909315
   },
@@ -801,12 +814,16 @@
     "citation": "[2026] HKCFA 25 • Court of Final Appeal",
     "year": 2026,
     "labels": [
-      "Freedom of Expression",
-      "Equality Before Law",
-      "Electoral Law",
-      "Proportionality Test"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Strict / Reasonable Necessity",
+      "Proportionality: Ordre Public (Legitimate Aim)",
+      "Right: Freedom of Expression (BL 27 / BOR 16)",
+      "Right: Equality (BL 25 / BOR 22)",
+      "Right: Electoral Rights (BL 26 / BOR 21)",
+      "Context: Electoral Reform & Political Affairs"
     ],
-    "ratio": "Upheld s. 27A of the Elections (Corrupt and Illegal Conduct) Ordinance making it illegal conduct during an election period to engage in public activity inciting others not to vote or to cast invalid votes. Held that the restriction pursued legitimate aims of safeguarding electoral integrity and preventing coercion, satisfied the four-step proportionality test, and did not violate equality before the law.",
+    "ratio": "Upheld s. 27A of the Elections (Corrupt and Illegal Conduct) Ordinance making it illegal conduct during an election period to engage in public activity inciting others not to vote or to cast invalid votes. Held that the restriction pursued legitimate aims of safeguarding electoral integrity and preventing coercion, satisfied the four-step proportionality test, and did not violate equality before the law.\n\n[BL 27 | BOR 16 & BOR 22 | BL 25]\n1. Freedom of expression & ordre public: Understood within the constitutional context of the 2021 electoral reforms, promoting electoral participation and discouraging boycotts served a legitimate aim. 'Ordre public' embraces safeguarding the proper functioning of public institutions, Hong Kong's revised electoral system, and preventing conduct that undermines electoral legitimacy or distorts voter participation.\n2. Proportionality: Rationally connected to preventing undermining of the revised electoral system. Even weighing the significance of freedom of expression, BL 26 voting rights, and serious criminal penalties, s. 27A was no more than reasonably necessary (confined to public incitement during the election period without prohibiting private speech or negative voting itself) and struck a fair balance.\n3. Equality before the law: Advocacy of boycotting/invalidating votes is not relevantly comparable to advocacy of participating in the electoral process; even if comparable, the differential treatment was justified on the same proportionality grounds.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751899315
   },
@@ -816,12 +833,11 @@
     "citation": "(2005) 8 HKCFAR 137 • Court of Final Appeal",
     "year": 2005,
     "labels": [
-      "Freedom of Demonstration",
-      "Basic Law Art. 27",
-      "Public Obstruction",
-      "Lawful Excuse"
+      "Right: Freedom of Assembly (BL 27 / BOR 17)",
+      "Interpretation: Generous Rights / Narrow Restrictions"
     ],
-    "ratio": "Quashed convictions of Falun Gong demonstrators for obstructing a public place and assaulting/obstructing police. Held that peaceful demonstration on a public pavement is a constitutionally protected right under Basic Law Art. 27; where the obstruction is reasonable in extent and duration, it constitutes a 'lawful excuse', rendering arrests without reasonable suspicion unlawful.",
+    "ratio": "Quashed convictions of Falun Gong demonstrators for obstructing a public place and assaulting/obstructing police. Held that peaceful demonstration on a public pavement is a constitutionally protected right under Basic Law Art. 27; where the obstruction is reasonable in extent and duration, it constitutes a 'lawful excuse', rendering arrests without reasonable suspicion unlawful.\n\n[Freedom of Assembly]\n1. Charged with public place obstruction and related offences following a static protest outside the Central People's Government Liaison Office; the CFA quashed all convictions.\n2. The prosecution bears the burden of proving that defendants had no lawful excuse by showing the obstruction was unreasonable.\n3. When assessing reasonableness, constitutional rights to peaceful demonstration under BL 27 must be given substantial weight and must not be defined so narrowly as to devalue the ability to exercise the right; on the facts, the obstruction was reasonable.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751889315
   },
@@ -831,12 +847,14 @@
     "citation": "[2024] HKCFA 25 • Court of Final Appeal",
     "year": 2024,
     "labels": [
-      "Sedition",
-      "Freedom of Expression",
-      "Prescribed by Law",
-      "Legal Certainty"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Strict / Reasonable Necessity",
+      "Proportionality: Prescribed by Law (Satisfied)",
+      "Right: Freedom of Expression (BL 27 / BOR 16)",
+      "Context: National Security"
     ],
-    "ratio": "Granted leave to appeal on whether sedition under ss. 9 and 10 of the Crimes Ordinance is an indictable offence requiring jury trial and whether intention to incite violence is required, but refused leave on constitutional invalidity, holding that the statutory definition of 'seditious intention' read as a whole satisfies the 'prescribed by law' legal certainty requirement.",
+    "ratio": "Granted leave to appeal on whether sedition under ss. 9 and 10 of the Crimes Ordinance is an indictable offence requiring jury trial and whether intention to incite violence is required, but refused leave on constitutional invalidity, holding that the statutory definition of 'seditious intention' read as a whole satisfies the 'prescribed by law' legal certainty requirement.\n\n[BL 27 | BOR 16 | CFA Appeal Committee]\n1. Prescribed by law: Rejected constitutional challenge to Crimes Ordinance s. 9's definition of 'seditious intention' despite subjective terms ('hatred', 'contempt', 'disaffection', 'discontent', 'feelings of ill-will and enmity'). Adopting a holistic approach, legal certainty is assessed by examining the structure and content of the offence as a whole—specifically the interplay between s. 9(1) (seditious intention) and s. 9(2) (non-seditious exclusions)—enabling citizens, with legal advice if needed, to foresee unlawful conduct.\n2. Proportionality: National security cannot be narrowly defined; applying the 'no more than reasonably necessary' standard without discussion, the room for nuanced judicial determination weighed in favour of proportionality.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751879315
   },
@@ -846,13 +864,13 @@
     "citation": "(2016) 19 HKCFAR 372 • Court of Final Appeal",
     "year": 2016,
     "labels": [
-      "Proportionality Test",
-      "Fundamental Rights",
-      "Property Rights",
-      "Margin of Discretion",
-      "Basic Law Art. 105"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Manifestly Without Reasonable Foundation",
+      "Right: Social Welfare & Property (BL 36/105/145)",
+      "Context: Socio-Economic & Resource Allocation"
     ],
-    "ratio": "Formally added the 4th step ('fair balance') to Hong Kong’s proportionality test: (1) legitimate aim, (2) rational connection, (3) no more than necessary, and (4) whether a reasonable balance has been struck between societal benefits and encroachment on individual rights. Also clarified the 'manifestly without reasonable foundation' standard within the margin of discretion.",
+    "ratio": "Formally added the 4th step ('fair balance') to Hong Kong’s proportionality test: (1) legitimate aim, (2) rational connection, (3) no more than necessary, and (4) whether a reasonable balance has been struck between societal benefits and encroachment on individual rights. Also clarified the 'manifestly without reasonable foundation' standard within the margin of discretion.\n\n[BL 6 | BL 105 Private Property]\n1. Established that although BL 6 and BL 105 contain no express restriction clauses, proportionality applies to autonomous Basic Law rights (whereas absolute rights like freedom from torture admit no proportionality analysis).\n2. Clarified that Step 3 is a test of 'reasonable', not strict, necessity, and set out the factors determining whether 'no more than reasonably necessary' or 'manifestly without reasonable foundation' applies: (a) significance of and degree of interference with the right (including whether the essence of the right is impaired); (b) content and features of the measure (e.g. national security); (c) identity and constitutional role of its originator (political accountability in socio-economic/resource allocation); and (d) special competence/expertise possessed by the decision-maker (e.g. Town Planning Board).\n3. Adopted the 'manifestly without reasonable foundation' standard on the facts, noting that where a measure passes the first three steps, it will rarely fail Step 4 (proportionality stricto sensu).",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751869315
   },
@@ -862,12 +880,13 @@
     "citation": "[2020] 1 HKLRD 373 • Court of Appeal",
     "year": 2019,
     "labels": [
-      "Freedom of Expression",
-      "Basic Law Art. 27",
-      "BOR Art. 16",
-      "Proportionality Test"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Prescribed by Law (Satisfied)",
+      "Proportionality: Ordre Public (Legitimate Aim)",
+      "Right: Freedom of Expression (BL 27 / BOR 16)"
     ],
-    "ratio": "Upheld s. 104A(1)(b) of the Public Health and Municipal Services Ordinance prohibiting the unauthorized display of bills or posters on Government land. Held that requiring prior written permission is a content-neutral regulation of the manner of expression on public property that satisfies the four-step proportionality test.",
+    "ratio": "Upheld s. 104A(1)(b) of the Public Health and Municipal Services Ordinance prohibiting the unauthorized display of bills or posters on Government land. Held that requiring prior written permission is a content-neutral regulation of the manner of expression on public property that satisfies the four-step proportionality test.\n\n[BL 27 | BOR 16 | BOR 17 | [2019] HKCA 1425]\n1. Prescribed by law: Administrative discretion does not per se infringe legal certainty so long as the law indicates the scope and manner of its exercise with sufficient clarity and provides safeguards against abuse. Adopted a holistic approach examining the statute, common law, published policies/guidelines (the Management Scheme), and availability of judicial review.\n2. Ordre public: Promoting the orderly and proper use of public space, as well as aesthetic considerations, falls within 'public order (ordre public)'.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751859315
   },
@@ -877,14 +896,16 @@
     "citation": "(2005) 8 HKCFAR 229 • Court of Final Appeal",
     "year": 2005,
     "labels": [
-      "Fundamental Rights",
-      "Proportionality Test",
-      "Freedom of Assembly",
-      "Prescribed by Law",
-      "Ordre Public",
-      "Leung Kwok Hung Case"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Strict / Reasonable Necessity",
+      "Proportionality: Prescribed by Law (Failed / Severed)",
+      "Proportionality: Ordre Public (Legitimate Aim)",
+      "Right: Freedom of Assembly (BL 27 / BOR 17)",
+      "Interpretation: Generous Rights / Narrow Restrictions",
+      "Case Group: Leung Kwok Hung Cases"
     ],
-    "ratio": "Clarified the 'prescribed by law' requirement (accessibility and precision) and constitutional proportionality for restrictions on freedom of peaceful assembly (BL Art. 27 / BOR Art. 17). Struck down 'ordre public' as a statutory criterion for police discretion as overly vague, while upholding the notification scheme.",
+    "ratio": "Clarified the 'prescribed by law' requirement (accessibility and precision) and constitutional proportionality for restrictions on freedom of peaceful assembly (BL Art. 27 / BOR Art. 17). Struck down 'ordre public' as a statutory criterion for police discretion as overly vague, while upholding the notification scheme.\n\n[BL 27 | BOR 17]\n1. Constitutional rights must be generously interpreted, restrictions narrowly construed, and the burden lies on the Government to justify limitations; prior restraints on expression and assembly call for the most careful scrutiny, and the Government has a positive duty to facilitate peaceful assemblies.\n2. Prescribed by law requires dual standards of accessibility and sufficient precision to limit official discretion and enable citizens to regulate their conduct (balancing precision against excessive rigidity).\n3. Held that 'public order (ordre public)'—while a valid legitimate aim within the exhaustive list in BOR—is too imprecise and elusive to meet the 'prescribed by law' requirement as a statutory criterion for Police Commissioner discretion; severed 'ordre public' while leaving 'public order' intact.\n4. Upheld the notification/no-objection scheme for processions (>30 persons) and meetings (>50 persons) as proportionate given its limited scope, constrained police discretion (bound by proportionality), duty to give timely reasons, right of appeal, and judicial review.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751849315
   },
@@ -894,12 +915,13 @@
     "citation": "(2024) 27 HKCFAR 434 • Court of Final Appeal",
     "year": 2024,
     "labels": [
-      "Freedom of Assembly",
-      "Operational Proportionality",
-      "Unauthorised Assembly",
-      "Basic Law Art. 27"
+      "Proportionality: 4-Step / General",
+      "Right: Freedom of Assembly (BL 27 / BOR 17)",
+      "Jurisdiction: Review of NPC/NPCSC & Annex III Acts",
+      "Doctrine: Rule vs Decision & 5-Stage Framework"
     ],
-    "ratio": "Dismissed appeals by participants in an unauthorized procession. Rejected the UK Supreme Court's 'operational proportionality' doctrine (Ziegler), holding that in Hong Kong, once the statutory restriction itself is constitutional, courts do not conduct a separate case-by-case proportionality assessment of an arrest, prosecution, or conviction for taking part in an unauthorized assembly.",
+    "ratio": "Dismissed appeals by participants in an unauthorized procession. Rejected the UK Supreme Court's 'operational proportionality' doctrine (Ziegler), holding that in Hong Kong, once the statutory restriction itself is constitutional, courts do not conduct a separate case-by-case proportionality assessment of an arrest, prosecution, or conviction for taking part in an unauthorized assembly.\n\n[[2024] HKCFA 24]\n1. Articulated the five-stage framework for constitutional challenges: (1) identify right and measure; (2) rights definition/engagement; (3) rights limitation/Hysan proportionality; (4) remedial orders (severance, reading in/down, striking out); and (5) declaration of invalidity.\n2. Distinguished 'rule challenges' (validity of a rule/policy on its face) from 'decision challenges' (application of a valid rule to particular facts), noting both follow the five-stage framework except at Stage 4.\n3. Held that ordinary judicial acts (including convictions and sentences) are not independently reviewable on proportionality grounds where the underlying statutory provisions are constitutionally valid.\n4. Noted in dicta (citing Lai Chee Ying) that NSL provisions promulgated by the NPCSC under BL 18 and listed in Annex III are not subject to constitutional challenge for alleged incompatibility with the Basic Law or ICCPR.",
+    "reviewStatus": "good",
     "isSample": false,
     "createdAt": 1795751839315
   },
@@ -909,13 +931,13 @@
     "citation": "[2024] 2 HKLRD 1109 • Court of Appeal",
     "year": 2024,
     "labels": [
-      "National Security Law",
-      "NSL Art. 14",
-      "Ouster Clause",
-      "NPCSC Interpretation",
-      "Judicial Review"
+      "Jurisdiction: Collateral Attack & Ouster Clauses",
+      "Jurisdiction: Review of NPC/NPCSC & Annex III Acts",
+      "Central-SAR: NPCSC Interpretations & Decisions",
+      "Context: National Security"
     ],
-    "ratio": "Held that decisions of the Committee for Safeguarding National Security are not amenable to judicial review by virtue of the explicit ouster clause in NSL Art. 14, as confirmed by the NPCSC's 30 December 2022 Interpretation. Even if the Immigration Director's implementation decision were reviewable, it merely gave effect to the Committee's binding determination.",
+    "ratio": "Held that decisions of the Committee for Safeguarding National Security are not amenable to judicial review by virtue of the explicit ouster clause in NSL Art. 14, as confirmed by the NPCSC's 30 December 2022 Interpretation. Even if the Immigration Director's implementation decision were reviewable, it merely gave effect to the Committee's binding determination.\n\n[[2024] HKCA 400]\n1. Following the Court of Appeal's allowance of ad hoc admission for a British KC to represent D in his national security trial, the Chief Executive requested an NPCSC Interpretation of NSL Arts. 14 and 47.\n2. The 30 December 2022 NPCSC Interpretation confirmed that overseas counsel admission requires a CE certificate under NSL 47, failing which the NSC decides; the NSC determined the KC's admission would be detrimental to national security and advised the Director of Immigration to refuse a work visa.\n3. Held that NSL 14(4) read with the Interpretation clearly precludes Hong Kong courts from reviewing any judgment, decision, or act of the NSC—including ultra vires review—and confirmed that the NSC's statutory powers are not limited to the three items listed in NSL 14 and that an NPCSC Interpretation may supplement the law.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751829315
   },
@@ -925,12 +947,14 @@
     "citation": "[2020] 3 HKLRD 419 • Court of First Instance",
     "year": 2020,
     "labels": [
-      "Electoral Rights",
-      "Basic Law Art. 26",
-      "BOR Art. 21",
-      "Proportionality Test"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Manifestly Without Reasonable Foundation",
+      "Right: Electoral Rights (BL 26 / BOR 21)",
+      "Institution: LegCo & Separation of Powers",
+      "Context: Electoral Reform & Political Affairs"
     ],
-    "ratio": "Upheld statutory provisions disqualifying persons sentenced to imprisonment exceeding three months from standing as candidates in LegCo, District Council, and Rural Representative elections for five years, holding that the bright-line rule pursued legitimate aims of maintaining public confidence and satisfied the four-step proportionality test.",
+    "ratio": "Upheld statutory provisions disqualifying persons sentenced to imprisonment exceeding three months from standing as candidates in LegCo, District Council, and Rural Representative elections for five years, holding that the bright-line rule pursued legitimate aims of maintaining public confidence and satisfied the four-step proportionality test.\n\n[BL 26 Right to stand for election | [2020] HKCFI 1132]\n1. Separation of powers: Selecting the specific thresholds of 3 months' imprisonment and a 5-year disqualification period was a value judgment properly belonging to the legislature.\n2. Proportionality: The restriction was not manifestly without reasonable foundation and would satisfy even the stricter 'no more than reasonably necessary' standard.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751819315
   },
@@ -940,13 +964,12 @@
     "citation": "(2014) 17 HKCFAR 689 • Court of Final Appeal",
     "year": 2014,
     "labels": [
-      "Non-Intervention Principle",
-      "Legislative Council",
-      "Basic Law Art. 72(1)",
-      "Filibustering",
-      "Leung Kwok Hung Case"
+      "Doctrine: Non-Intervention Principle (Applied)",
+      "Institution: LegCo & Separation of Powers",
+      "Case Group: Leung Kwok Hung Cases"
     ],
-    "ratio": "Upheld the LegCo President's power to terminate a filibustering debate under Basic Law Art. 72(1) ('to preside over meetings') and Rule 92 of the Rules of Procedure. Reaffirmed the common law principle of non-intervention in internal legislative proceedings: the courts will determine the existence of a constitutional power, but will not adjudicate on the occasion or manner of its exercise.",
+    "ratio": "Upheld the LegCo President's power to terminate a filibustering debate under Basic Law Art. 72(1) ('to preside over meetings') and Rule 92 of the Rules of Procedure. Reaffirmed the common law principle of non-intervention in internal legislative proceedings: the courts will determine the existence of a constitutional power, but will not adjudicate on the occasion or manner of its exercise.\n\n[Non-Intervention Principle]\n1. Recognized that the common law principle of non-intervention in internal legislative processes is a corollary to separation of powers and the Basic Law's allocation of primary legislative authority to LegCo, though necessarily subject to express constitutional requirements.\n2. Held that BL 72(1) is ambiguous and encompasses the President's power to set limits on and terminate debate.\n3. Distinguished jurisdiction: courts will determine the existence of a power, privilege, or immunity of LegCo or its President, but will not adjudicate on the occasion or manner of its exercise.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751809315
   },
@@ -956,12 +979,11 @@
     "citation": "[2011] 2 HKLRD 555 • Court of First Instance",
     "year": 2009,
     "labels": [
-      "Legislative Council",
-      "Basic Law Art. 73(10)",
-      "Select Committees",
-      "Separation of Powers"
+      "Doctrine: Non-Intervention Principle (Applied)",
+      "Institution: LegCo & Separation of Powers"
     ],
-    "ratio": "Held that Basic Law Art. 73(10) empowers not only the Legislative Council as a whole but also its authorized select committees to summon persons to testify and give evidence, upholding the validity of the Legislative Council (Powers and Privileges) Ordinance (Cap. 382) s. 9(2).",
+    "ratio": "Held that Basic Law Art. 73(10) empowers not only the Legislative Council as a whole but also its authorized select committees to summon persons to testify and give evidence, upholding the validity of the Legislative Council (Powers and Privileges) Ordinance (Cap. 382) s. 9(2).\n\n[Non-Intervention Principle]\n1. BL 73(10)'s summons power applies to LegCo sitting as a full body or functioning through a Select Committee, and LegCo may validly delegate that power under Cap. 382 s. 9(2).\n2. Applied the non-intervention principle: separation of powers requires that the legislature control its own internal affairs and parliamentary business; courts have no jurisdiction to decide whether a Select Committee acted ultra vires its mandate unless it is a clear-cut case of acting plainly outside its terms of reference.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751799315
   },
@@ -971,12 +993,13 @@
     "citation": "(2010) 13 HKCFAR 762 • Court of Final Appeal",
     "year": 2010,
     "labels": [
-      "Finality Clause",
-      "Power of Final Adjudication",
-      "Basic Law Art. 82",
-      "Proportionality Test"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Strict / Reasonable Necessity",
+      "Right: Final Adjudication & Access to Court (BL 35/82)",
+      "Context: Electoral Reform & Political Affairs"
     ],
-    "ratio": "Struck down the finality provision in s. 67(3) of the Legislative Council Ordinance ('The determination of the Court is final') as an unconstitutional restriction on the Court of Final Appeal's power of final adjudication under Basic Law Art. 82, holding that any limitation on access to the CFA must pursue a legitimate aim and satisfy proportionality.",
+    "ratio": "Struck down the finality provision in s. 67(3) of the Legislative Council Ordinance ('The determination of the Court is final') as an unconstitutional restriction on the Court of Final Appeal's power of final adjudication under Basic Law Art. 82, holding that any limitation on access to the CFA must pursue a legitimate aim and satisfy proportionality.\n\n[Statutory Limits on Right of Appeal]\n1. Eliminating appeals entirely by making the CFI's election petition judgment final unconstitutionally infringed BL 82.\n2. While the provision pursued the legitimate aim of speedy resolution of election petitions and was rationally connected to it, applying the pre-Hysan 'no more than necessary' test, a complete bar on appeals was disproportionate (contrasted with narrower appeal limits in Chief Executive elections).\n3. [Dicta per Bokhary PJ] Expressions such as 'margin of appreciation' and 'deference' should be avoided in constitutional review.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751789315
   },
@@ -986,13 +1009,15 @@
     "citation": "(1999) 2 HKCFAR 442 • Court of Final Appeal",
     "year": 1999,
     "labels": [
-      "Freedom of Expression",
-      "Basic Law Art. 27",
-      "BOR Art. 16",
-      "Ordre Public",
-      "Flag Desecration"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Strict / Reasonable Necessity",
+      "Proportionality: Ordre Public (Legitimate Aim)",
+      "Right: Freedom of Expression (BL 27 / BOR 16)",
+      "Jurisdiction: Review of NPC/NPCSC & Annex III Acts",
+      "Interpretation: Generous Rights / Narrow Restrictions"
     ],
-    "ratio": "Upheld the constitutionality of criminalizing the public desecration of the national and regional flags. Held that while flag desecration is a form of non-verbal political expression protected by Basic Law Art. 27 and BOR Art. 16, the narrow restriction protecting unique symbols of national unity and territorial integrity was justified as necessary for the protection of public order (ordre public).",
+    "ratio": "Upheld the constitutionality of criminalizing the public desecration of the national and regional flags. Held that while flag desecration is a form of non-verbal political expression protected by Basic Law Art. 27 and BOR Art. 16, the narrow restriction protecting unique symbols of national unity and territorial integrity was justified as necessary for the protection of public order (ordre public).\n\n[Annex III Legislation & Freedom of Expression]\n1. Confirmed (and the Government accepted in the CA) that HKSAR courts have the power and duty to review local ordinances enacted pursuant to BL Annex III (such as the National Flag and National Emblem Ordinance) for consistency with the Basic Law.\n2. Freedom of expression lies at the heart of civil society and must be given a generous interpretation.\n3. Clarified 'ordre public': an imprecise concept whose boundaries depend on time, place, and circumstances, encompassing general welfare, peace and good order, safety, public health, morals, economic order, and legitimate societal/community interests in protecting the national and regional flags.\n4. Limited restriction: The prohibition banned only one mode of expression (desecrating the flags) while leaving individuals free to express the same message by any other means.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751779315
   },
@@ -1002,11 +1027,12 @@
     "citation": "(1999) 2 HKCFAR 141 • Court of Final Appeal",
     "year": 1999,
     "labels": [
-      "Constitutional Jurisdiction",
-      "NPCSC Interpretation",
-      "Basic Law Art. 158"
+      "Jurisdiction: Review of NPC/NPCSC & Annex III Acts",
+      "Central-SAR: NPCSC Interpretations & Decisions",
+      "Case Group: Right of Abode Saga"
     ],
     "ratio": "Issued a formal clarification that the Court's judgment in Ng Ka Ling (No 1) did not question the authority of the Standing Committee of the National People's Congress to make an interpretation under Basic Law Art. 158, which the HKSAR courts would have to follow, nor did it question the authority of the NPC or NPCSC to do any act in accordance with the provisions of the Basic Law and the procedure therein.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751769315
   },
@@ -1016,12 +1042,12 @@
     "citation": "[2026] 3 HKLRD 300 • Court of Appeal",
     "year": 2026,
     "labels": [
-      "National Security Law",
-      "NSL Art. 22",
-      "Conspiracy to Subvert",
-      "Unlawful Means"
+      "Doctrine: Non-Intervention Principle (Rejected)",
+      "Institution: LegCo & Separation of Powers",
+      "Context: National Security"
     ],
-    "ratio": "Upheld convictions and sentences in the '47 Democrats' primary election subversion case (HCCC 69/2022) and allowed the prosecution's appeal against one acquittal. Confirmed that 'other unlawful means' in NSL Art. 22 is not confined to criminal acts or force, and includes abusing constitutional powers—such as indiscriminately vetoing budgets under Basic Law Art. 73 to paralyze the Government and force the Chief Executive's resignation.",
+    "ratio": "Upheld convictions and sentences in the '47 Democrats' primary election subversion case (HCCC 69/2022) and allowed the prosecution's appeal against one acquittal. Confirmed that 'other unlawful means' in NSL Art. 22 is not confined to criminal acts or force, and includes abusing constitutional powers—such as indiscriminately vetoing budgets under Basic Law Art. 73 to paralyze the Government and force the Chief Executive's resignation.\n\n[[2026] HKCA 284]\n1. The scheme involved obtaining a controlling majority in LegCo to indiscriminately veto all Government budgets and public expenditure, compelling the Chief Executive to dissolve LegCo under BL 50 to paralyze Government operations, and ultimately forcing the Chief Executive's resignation under BL 52(3) when the newly elected LegCo again rejected the original budget.\n2. Statutory interpretation: 'Other unlawful means' in NSL 22 covers all unlawful means and is not restricted by the ejusdem generis rule to acts involving force or threat of force.\n3. Non-intervention principle inapplicable: Courts possess constitutional authority to determine whether LegCo members breached their constitutional duty to uphold the Basic Law and the constitutional order of the HKSAR.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751759315
   },
@@ -1031,13 +1057,14 @@
     "citation": "[2023] HKCFI 3074 • Court of First Instance",
     "year": 2023,
     "labels": [
-      "District Council Elections",
-      "Basic Law Art. 26",
-      "BOR Art. 21",
-      "Proportionality Test",
-      "Kwok Cheuk Kin Cases"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Manifestly Without Reasonable Foundation",
+      "Right: Electoral Rights (BL 26 / BOR 21)",
+      "Context: Electoral Reform & Political Affairs",
+      "Case Group: Kwok Cheuk Kin Cases"
     ],
-    "ratio": "Dismissed judicial review of the 2023 District Council nomination requirement requiring candidates to obtain nominations from members of the three district committees. Held that District Councils are non-politicized regional advisory organizations under Basic Law Art. 97 rather than organs of political power, so Basic Law Art. 26 and BOR Art. 21 were not engaged (and even if engaged, the requirement was proportionate).",
+    "ratio": "Dismissed judicial review of the 2023 District Council nomination requirement requiring candidates to obtain nominations from members of the three district committees. Held that District Councils are non-politicized regional advisory organizations under Basic Law Art. 97 rather than organs of political power, so Basic Law Art. 26 and BOR Art. 21 were not engaged (and even if engaged, the requirement was proportionate).\n\n[2023 District Council Reform]\n1. Upheld the constitutionality of the CEIC regulation altering District Council nomination rules.\n2. Even assuming the right to stand for election under BL 26 was engaged, the measure pursued the legitimate aim of depoliticizing District Council elections and enhancing their advisory/service roles.\n3. Applying a standard leaning towards 'manifestly without reasonable foundation' (and noting the outcome would be identical even closer to 'no more than reasonably necessary'), the requirement was proportionate.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751749315
   },
@@ -1047,13 +1074,13 @@
     "citation": "[2021] 1 HKLRD 1247 • Court of Appeal",
     "year": 2021,
     "labels": [
-      "Non-Intervention Principle",
-      "Legislative Council",
-      "Rules of Procedure",
-      "Basic Law Art. 75",
-      "Kwok Cheuk Kin Cases"
+      "Doctrine: Non-Intervention Principle (Applied)",
+      "Doctrine: Theme of Continuity",
+      "Institution: LegCo & Separation of Powers",
+      "Case Group: Kwok Cheuk Kin Cases"
     ],
-    "ratio": "Dismissed judicial review of LegCo resolutions amending the Rules of Procedure (including lowering the quorum for a committee of the whole Council from 35 to 20). Applied the non-intervention principle: while courts determine whether LegCo possesses a constitutional power, how LegCo exercises its internal procedural powers under Basic Law Art. 75 is for the legislature alone.",
+    "ratio": "Dismissed judicial review of LegCo resolutions amending the Rules of Procedure (including lowering the quorum for a committee of the whole Council from 35 to 20). Applied the non-intervention principle: while courts determine whether LegCo possesses a constitutional power, how LegCo exercises its internal procedural powers under Basic Law Art. 75 is for the legislature alone.\n\n[[2021] HKCA 169 | Committee of the Whole Council (COWC)]\n1. Held that Basic Law Art. 75 (requiring a quorum of not less than one-half of all members) applies only to meetings of the full Legislative Council exercising its enumerated constitutional powers under BL 73, not to a mere committee such as the Committee of the Whole Council (COWC).\n2. Theme of continuity: Prior to 1997, the Legislative Council was not regarded as the same entity as the COWC.",
+    "reviewStatus": "again",
     "isSample": false,
     "createdAt": 1795751739315
   },
@@ -1063,13 +1090,14 @@
     "citation": "(2020) 23 HKCFAR 518 • Court of Final Appeal",
     "year": 2020,
     "labels": [
-      "Emergency Regulations Ordinance",
-      "Proportionality Test",
-      "Subordinate Legislation",
-      "Separation of Powers",
-      "Fundamental Rights"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Strict / Reasonable Necessity",
+      "Proportionality: Prescribed by Law (Satisfied)",
+      "Institution: Executive-Led Gov & Emergency Powers",
+      "Doctrine: Theme of Continuity"
     ],
-    "ratio": "Upheld the constitutionality of the Emergency Regulations Ordinance (Cap. 241) on grounds of public danger and the Prohibition on Face Covering Regulation (Cap. 241K) in full. Held that empowering the Chief Executive in Council to make emergency regulations in occasions of public danger is not an unconstitutional delegation of general legislative power, and banning facial coverings at both unlawful and lawful public gatherings satisfied the four-step proportionality test.",
+    "ratio": "Upheld the constitutionality of the Emergency Regulations Ordinance (Cap. 241) on grounds of public danger and the Prohibition on Face Covering Regulation (Cap. 241K) in full. Held that empowering the Chief Executive in Council to make emergency regulations in occasions of public danger is not an unconstitutional delegation of general legislative power, and banning facial coverings at both unlawful and lawful public gatherings satisfied the four-step proportionality test.\n\n[[2020] HKCFA 42]\n1. Emergencies require the delegation of wide and flexible subordinate legislative power; the ERO did not impermissibly delegate general legislative power.\n2. The 'prescribed by law' requirement applies to specific regulations made under the ERO rather than to the empowering ERO itself.\n3. The PFCR satisfied the four-step proportionality test even on the stricter 'no more than reasonably necessary' standard adopted by the Court of Appeal (the CFA assumed without deciding that this standard applied; the CA had also emphasized the theme of continuity as an indispensable policy underlying the Basic Law).",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751729315
   },
@@ -1079,14 +1107,14 @@
     "citation": "(2017) 20 HKCFAR 353 • Court of Final Appeal",
     "year": 2017,
     "labels": [
-      "Electoral Rights",
-      "Proportionality Test",
-      "Basic Law Art. 26",
-      "BOR Art. 21",
-      "Margin of Discretion",
-      "Kwok Cheuk Kin Cases"
+      "Proportionality: 4-Step / General",
+      "Proportionality: Manifestly Without Reasonable Foundation",
+      "Right: Electoral Rights (BL 26 / BOR 21)",
+      "Context: Electoral Reform & Political Affairs",
+      "Case Group: Kwok Cheuk Kin Cases"
     ],
-    "ratio": "Upheld s. 39(2A) of the Legislative Council Ordinance barring a member who resigns from standing in a by-election within six months. Held that the restriction pursued the legitimate aim of deterring the abuse of resigning to trigger costly 'de facto referendums' and fell within the legislature's wide margin of discretion under the proportionality test.",
+    "ratio": "Upheld s. 39(2A) of the Legislative Council Ordinance barring a member who resigns from standing in a by-election within six months. Held that the restriction pursued the legitimate aim of deterring the abuse of resigning to trigger costly 'de facto referendums' and fell within the legislature's wide margin of discretion under the proportionality test.\n\n[2016 By-election Reform]\n1. Enacted following the 2010 mass resignation of five pan-democratic legislators to trigger a 'de facto referendum'.\n2. Courts afford a wide margin of appreciation to the legislature in political and electoral arrangements because courts are generally not equipped to resolve political questions.\n3. Accordingly, the appropriate standard at Step 3 of proportionality was whether s. 39(2A) was 'manifestly without reasonable foundation', which it satisfied.",
+    "reviewStatus": "again",
     "isSample": false,
     "createdAt": 1795751719315
   },
@@ -1096,12 +1124,12 @@
     "citation": "[2015] HKEC 1034 • Court of First Instance",
     "year": 2015,
     "labels": [
-      "Judicial Review",
-      "Basic Law Art. 45",
-      "NPCSC 831 Decision",
-      "Universal Suffrage"
+      "Jurisdiction: Review of NPC/NPCSC & Annex III Acts",
+      "Central-SAR: NPCSC Interpretations & Decisions",
+      "Context: Electoral Reform & Political Affairs"
     ],
-    "ratio": "Refused leave to apply for judicial review of the Government's 2015 constitutional reform consultation proposals for selecting the Chief Executive. Held that the NPCSC's 31 August 2014 ('831') Decision was binding on the HKSAR Government and LegCo under Basic Law Art. 45 and Annex I, and that advisory consultation documents are generally not amenable to judicial review.",
+    "ratio": "Refused leave to apply for judicial review of the Government's 2015 constitutional reform consultation proposals for selecting the Chief Executive. Held that the NPCSC's 31 August 2014 ('831') Decision was binding on the HKSAR Government and LegCo under Basic Law Art. 45 and Annex I, and that advisory consultation documents are generally not amenable to judicial review.\n\n[NPCSC 831 Decision & Electoral Reform]\n1. The NPCSC's 831 Decision is not subject to review by Hong Kong courts, which lack jurisdiction over NPCSC decisions.\n2. Under the 2004 NPCSC Interpretation and Annex I Art. 7, the NPCSC holds ultimate authority at Step 5 of the five-step electoral reform process to approve or disapprove any amendment; thus, any proposal contrary to what the NPCSC stated at Step 2 was legally non-viable.\n3. As a matter of administrative law, a decision-maker has no duty to consult on legally non-viable options, and the challenge to the consultation document was premature.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751709315
   },
@@ -1111,13 +1139,14 @@
     "citation": "[2010] HKEC 1893 • Court of Appeal",
     "year": 2010,
     "labels": [
-      "Legislative Council",
-      "Functional Constituencies",
-      "Basic Law Art. 25",
-      "Basic Law Art. 26",
-      "Corporate Voting"
+      "Right: Electoral Rights (BL 26 / BOR 21)",
+      "Right: Equality (BL 25 / BOR 22)",
+      "Doctrine: Theme of Continuity",
+      "Institution: LegCo & Separation of Powers",
+      "Context: Electoral Reform & Political Affairs"
     ],
-    "ratio": "Upheld the constitutionality of corporate voting in LegCo functional constituencies under ss. 25 and 26 of the Legislative Council Ordinance. Held that Basic Law Art. 26 confers the right to vote on permanent residents without prohibiting corporate electors in functional constituencies, which formed an integral part of Hong Kong's pre-1997 electoral system reflected in Art. 68 and Annex II.",
+    "ratio": "Upheld the constitutionality of corporate voting in LegCo functional constituencies under ss. 25 and 26 of the Legislative Council Ordinance. Held that Basic Law Art. 26 confers the right to vote on permanent residents without prohibiting corporate electors in functional constituencies, which formed an integral part of Hong Kong's pre-1997 electoral system reflected in Art. 68 and Annex II.\n\n[Functional Constituencies & Theme of Continuity]\n1. Highlighted the Basic Law's twin themes of continuity with pre-1997 institutions and gradual, orderly progress from an appointed/partially elected legislature toward the ultimate aim of universal suffrage under BL 68.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751699315
   },
@@ -1127,12 +1156,11 @@
     "citation": "[2009] 1 HKLRD 114 • Court of First Instance",
     "year": 2008,
     "labels": [
-      "Separation of Powers",
-      "Judicial Power",
-      "Basic Law Art. 80",
-      "Administrative Tribunals"
+      "Institution: LegCo & Separation of Powers",
+      "Doctrine: Theme of Continuity"
     ],
-    "ratio": "Held that the Market Misconduct Tribunal established under the Securities and Futures Ordinance (Cap. 571) does not unconstitutionally usurp judicial power vested exclusively in the judiciary under Basic Law Art. 80, as its inquisitorial protective regulatory sanctions are distinct from criminal adjudication and subject to court supervision.",
+    "ratio": "Held that the Market Misconduct Tribunal established under the Securities and Futures Ordinance (Cap. 571) does not unconstitutionally usurp judicial power vested exclusively in the judiciary under Basic Law Art. 80, as its inquisitorial protective regulatory sanctions are distinct from criminal adjudication and subject to court supervision.\n\n[Separation of Powers & Theme of Continuity]\n1. Adopted a flexible, realistic approach to separation of powers and a purposive, contextualized interpretation of 'judicial power' under the Basic Law, recognizing the unique regulatory role of administrative tribunals in modern society.\n2. Reinforced by the theme of continuity: the predecessor Insider Dealing Tribunal had operated for years prior to the 1997 handover.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751689315
   },
@@ -1142,13 +1170,12 @@
     "citation": "[2007] 1 HKLRD 387 • Court of First Instance",
     "year": 2007,
     "labels": [
-      "Separation of Powers",
-      "Basic Law Art. 74",
-      "Legislative Council",
-      "Charging Effect",
-      "Leung Kwok Hung Case"
+      "Institution: LegCo & Separation of Powers",
+      "Institution: Executive-Led Gov & Emergency Powers",
+      "Case Group: Leung Kwok Hung Cases"
     ],
-    "ratio": "Upheld the LegCo President's ruling disallowing proposed committee stage amendments on the ground that they had a 'charging effect' on public revenue contrary to Basic Law Art. 74 and Rule 57(6) of the Rules of Procedure. Clarified that under the Basic Law's executive-led system, formulating public expenditure policy belongs to the Executive.",
+    "ratio": "Upheld the LegCo President's ruling disallowing proposed committee stage amendments on the ground that they had a 'charging effect' on public revenue contrary to Basic Law Art. 74 and Rule 57(6) of the Rules of Procedure. Clarified that under the Basic Law's executive-led system, formulating public expenditure policy belongs to the Executive.\n\n[Executive-led Government & Private Members' Bills]\n1. Confirmed that Rule 57(6) requiring Chief Executive consent for committee stage amendments with a 'charging effect' on public revenue is constitutional.\n2. Although BL 74 expressly addresses the introduction of bills, introduction and committee-stage amendment are distinct stages, and prohibiting unilateral member amendments with charging effect accords with the Basic Law's separation of powers and executive-led system in which the Executive formulates the budget.",
+    "reviewStatus": "again",
     "isSample": false,
     "createdAt": 1795751679315
   },
@@ -1158,13 +1185,11 @@
     "citation": "(2002) 5 HKCFAR 415 • Court of Final Appeal",
     "year": 2002,
     "labels": [
-      "Criminal Law",
-      "Fundamental Rights",
-      "Basic Law Art. 28",
-      "BOR Art. 5",
-      "Margin of Appreciation"
+      "Proportionality: Manifestly Without Reasonable Foundation",
+      "Institution: LegCo & Separation of Powers"
     ],
-    "ratio": "Upheld the constitutionality of the grievous bodily harm rule for murder and the mandatory life sentence under s. 2 of the Offences against the Person Ordinance. Held that mandatory life imprisonment for murder is neither arbitrary detention under Basic Law Art. 28 / BOR Art. 5 nor cruel, inhuman or degrading punishment under BOR Art. 3, deferring to the legislature's sentencing policy.",
+    "ratio": "Upheld the constitutionality of the grievous bodily harm rule for murder and the mandatory life sentence under s. 2 of the Offences against the Person Ordinance. Held that mandatory life imprisonment for murder is neither arbitrary detention under Basic Law Art. 28 / BOR Art. 5 nor cruel, inhuman or degrading punishment under BOR Art. 3, deferring to the legislature's sentencing policy.\n\n[Separation of Powers & Deference]\n1. Emphasized separation of powers: on controversial moral and social policy questions such as retaining mandatory life imprisonment for murder, courts accord extra weight and deference to the legislature's judgment.",
+    "reviewStatus": "again",
     "isSample": false,
     "createdAt": 1795751669315
   },
@@ -1174,28 +1199,27 @@
     "citation": "(2021) 24 HKCFAR 33 • Court of Final Appeal",
     "year": 2021,
     "labels": [
-      "National Security Law",
-      "NSL Art. 42",
-      "Constitutional Jurisdiction",
-      "Bail"
+      "Jurisdiction: Review of NPC/NPCSC & Annex III Acts",
+      "Central-SAR: NPCSC Interpretations & Decisions",
+      "Context: National Security"
     ],
-    "ratio": "Held that HKSAR courts have no jurisdiction to review the constitutionality of the National Security Law or its promulgation under Basic Law Art. 18, as they are legislative acts of the NPC and NPCSC. Clarified that NSL Art. 42(2) displaces the general presumption in favour of bail, requiring the judge to find sufficient grounds that the accused will not continue to commit acts endangering national security.",
+    "ratio": "Held that HKSAR courts have no jurisdiction to review the constitutionality of the National Security Law or its promulgation under Basic Law Art. 18, as they are legislative acts of the NPC and NPCSC. Clarified that NSL Art. 42(2) displaces the general presumption in favour of bail, requiring the judge to find sufficient grounds that the accused will not continue to commit acts endangering national security.\n\n[[2021] HKCFA 3]\n1. Procedural history: X was refused bail by a Magistrate, granted bail on review by the CFI subject to stringent conditions, and the CFA reversed and refused bail.\n2. Constitutional review: In light of Ng Ka Ling (No 2), legislative acts of the NPC and NPCSC leading to the promulgation and Annex III listing of the NSL in accordance with Basic Law provisions and procedures are not subject to substantive constitutional review for alleged incompatibility with the Basic Law or ICCPR (leaving open only procedural ultra vires review), and cannot be 'read down' via constitutional review.\n3. Bail regime: Reversing Tong Ying Kit (2020, CFI), NSL 42(2) carves out a specific exception from the general bail presumption, introducing a stricter threshold whereby bail is refused unless the judge has sufficient grounds for believing the accused will not continue to commit acts endangering national security.\n4. Coherent interpretation: NSL 42(2) must nevertheless be read in context and purpose—alongside NSL 4 and 5—to operate in tandem with constitutional rights, freedoms, and statutory norms as part of a coherent whole.",
+    "reviewStatus": "again",
     "isSample": false,
     "createdAt": 1795751659315
   },
   {
     "id": "hkcon-14",
-    "name": "Yau Wai Ching v Chief Executive of HKSAR (2017)",
-    "citation": "(2017) 20 HKCFAR 390 • Court of Final Appeal",
+    "name": "Yau Wai Ching v Chief Executive of HKSAR [Chief Executive of HKSAR v. President of the Legislative Council] (2017)",
+    "citation": "(2017) 20 HKCFAR 390 • Court of Final Appeal (Appeal Comittee)",
     "year": 2017,
     "labels": [
-      "Legislative Council",
-      "Oath-Taking",
-      "Basic Law Art. 104",
-      "NPCSC Interpretation",
-      "Non-Intervention"
+      "Doctrine: Non-Intervention Principle (Rejected)",
+      "Central-SAR: NPCSC Interpretations & Decisions",
+      "Institution: LegCo & Separation of Powers"
     ],
-    "ratio": "Refused leave to appeal against the disqualification of two LegCo members-elect who altered their oaths. Held that Basic Law Art. 104 imposes a mandatory constitutional requirement that oaths be taken strictly in form and substance, that courts have a constitutional duty to rule on compliance (not barred by non-intervention), and that the 2016 NPCSC Interpretation is binding.",
+    "ratio": "Refused leave to appeal against the disqualification of two LegCo members-elect who altered their oaths. Held that Basic Law Art. 104 imposes a mandatory constitutional requirement that oaths be taken strictly in form and substance, that courts have a constitutional duty to rule on compliance (not barred by non-intervention), and that the 2016 NPCSC Interpretation is binding.\n\n[Yau and Leung Oath-Taking Case]\n1. Facts: Two newly elected pro-independence LegCo members altered their oaths and derided China at their swearing-in ceremony; the CE and SJ sought judicial review to prevent the LegCo President from allowing them to retake the oath. The NPCSC issued its Interpretation of BL 104 after trial but before the CFI judgment.\n2. Basic Law supremacy & Non-intervention: No one, including the legislature, is above the Basic Law; the non-intervention principle cannot preclude courts from adjudicating on compliance with mandatory constitutional requirements under BL 104.\n3. Retrospective effect of NPCSC Interpretation: The 7 November 2016 NPCSC Interpretation was binding on HKSAR courts as declaring the true construction of BL 104 from 1 July 1997 (and the CFI noted Yau and Leung would have been disqualified even without the Interpretation).",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751649315
   },
@@ -1205,12 +1229,12 @@
     "citation": "(2013) 16 HKCFAR 45 • Court of Final Appeal",
     "year": 2013,
     "labels": [
-      "Right of Abode",
-      "Basic Law Art. 24(2)(4)",
-      "Ordinary Residence",
-      "Basic Law Art. 158(3)"
+      "Central-SAR: BL 158(3) Judicial Reference",
+      "Interpretation: Purposive & Living Instrument",
+      "Case Group: Right of Abode Saga"
     ],
-    "ratio": "Held that foreign domestic helpers admitted under strict immigration conditions do not reside in Hong Kong 'ordinarily' within the meaning of Basic Law Art. 24(2)(4), upholding s. 2(4)(a)(vi) of the Immigration Ordinance. Declined to make a judicial reference to the NPCSC as the interpretation of Art. 24(2)(4) was clear and not arguable.",
+    "ratio": "Held that foreign domestic helpers admitted under strict immigration conditions do not reside in Hong Kong 'ordinarily' within the meaning of Basic Law Art. 24(2)(4), upholding s. 2(4)(a)(vi) of the Immigration Ordinance. Declined to make a judicial reference to the NPCSC as the interpretation of Art. 24(2)(4) was clear and not arguable.\n\n[BL 158(3) Judicial Reference]\n1. Issue: Whether the CFA had to refer BL 158 to the NPCSC to clarify whether the 1996 Preparatory Committee Opinions referenced in the 1999 NPCSC Interpretation were binding.\n2. Conditions for BL 158(3) referral: In addition to the classification and necessity conditions, the point of interpretation must be 'arguable'. Here, while the classification condition was met, necessity (and arguability) did not arise because, applying the common law purposive approach, BL 24(2)(4) clearly excluded foreign domestic helpers regardless of whether the 1996 Opinions were binding.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751639315
   },
@@ -1220,11 +1244,12 @@
     "citation": "(2011) 14 HKCFAR 395 • Court of Final Appeal",
     "year": 2011,
     "labels": [
-      "State Immunity",
-      "NPCSC Interpretation",
-      "Basic Law Art. 158(3)"
+      "Central-SAR: BL 158(3) Judicial Reference",
+      "Central-SAR: NPCSC Interpretations & Decisions",
+      "Central-SAR: Acts of State & Foreign Affairs (BL 13/19)"
     ],
     "ratio": "Following the NPCSC's Interpretation of Basic Law Arts. 13(1) and 19 pursuant to the CFA's reference in No 1, the Court confirmed its provisional ruling that absolute state immunity applies in the HKSAR and dismissed the appeal.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751629315
   },
@@ -1234,13 +1259,11 @@
     "citation": "(2011) 14 HKCFAR 95 • Court of Final Appeal",
     "year": 2011,
     "labels": [
-      "State Immunity",
-      "Basic Law Art. 13",
-      "Basic Law Art. 19",
-      "Basic Law Art. 158(3)",
-      "Judicial Reference"
+      "Central-SAR: BL 158(3) Judicial Reference",
+      "Central-SAR: Acts of State & Foreign Affairs (BL 13/19)"
     ],
-    "ratio": "Held by majority (3:2) that the HKSAR cannot apply a doctrine of restrictive state immunity inconsistent with the PRC's foreign policy of absolute state immunity, as foreign affairs are reserved to the Central People's Government under Basic Law Arts. 13 and 19. Made the first judicial reference to the NPCSC under Basic Law Art. 158(3).",
+    "ratio": "Held by majority (3:2) that the HKSAR cannot apply a doctrine of restrictive state immunity inconsistent with the PRC's foreign policy of absolute state immunity, as foreign affairs are reserved to the Central People's Government under Basic Law Arts. 13 and 19. Made the first judicial reference to the NPCSC under Basic Law Art. 158(3).\n\n[Acts of State & BL 158(3) Reference]\n1. Foreign affairs fall outside HKSAR autonomy; the HKSAR is bound to adopt the same state immunity policy as the CPG.\n2. Acts of state under BL 19(3): BL 19(3) bars jurisdiction over acts of state, though courts retain jurisdiction to decide cases in which act-of-state questions arise while treating facts of state as binding. The CPG's determination of state immunity rules—and whether a divergent HK rule would prejudice Chinese diplomacy—constituted a fact of an act of state in foreign affairs. However, a CE certificate under BL 19(3) was unnecessary because those facts were already authoritatively established by OCMFA letters (leaving no 'controversy or doubt').\n3. First BL 158(3) judicial reference: Because BL 13 and 19 are excluded provisions and their interpretation was necessary to decide the appeal, the CFA issued a provisional judgment and referred the questions to the NPCSC (confirmed final in No 2 after the 26 August 2011 NPCSC Interpretation).",
+    "reviewStatus": "again",
     "isSample": false,
     "createdAt": 1795751619315
   },
@@ -1250,12 +1273,13 @@
     "citation": "(2001) 4 HKCFAR 211 • Court of Final Appeal",
     "year": 2001,
     "labels": [
-      "Basic Law Interpretation",
-      "Common Law Approach",
-      "Basic Law Art. 24",
-      "Right of Abode"
+      "Central-SAR: BL 158(3) Judicial Reference",
+      "Central-SAR: NPCSC Interpretations & Decisions",
+      "Interpretation: Purposive & Living Instrument",
+      "Case Group: Right of Abode Saga"
     ],
-    "ratio": "Established that HKSAR courts interpret the Basic Law using the common law approach—ascertaining the objective legislative intent from the language used in light of its context and purpose, rather than extrinsic post-enactment materials lacking binding force. Held that Chinese citizens born in Hong Kong enjoy right of abode under Art. 24(2)(1) regardless of parents' immigration status.",
+    "ratio": "Established that HKSAR courts interpret the Basic Law using the common law approach—ascertaining the objective legislative intent from the language used in light of its context and purpose, rather than extrinsic post-enactment materials lacking binding force. Held that Chinese citizens born in Hong Kong enjoy right of abode under Art. 24(2)(1) regardless of parents' immigration status.\n\n[Common Law Interpretation & BL 158(3)]\n1. Purposive and textual interpretation: Courts ascertain objective intent from the text in light of context and purpose, and cannot give the text a meaning its language cannot bear. Legitimate pre-enactment/contemporaneous extrinsic aids include the Joint Declaration, the 28 March 1990 NPC Explanations on the draft Basic Law, and the state of domestic law at that time.\n2. Character-of-provision test under BL 158(3): Whether a Basic Law provision is an 'excluded provision' depends on the character of the provision itself, not the factual or substantive effect of its implementation. BL 24(2)(1) was within HKSAR autonomy, so no NPCSC reference was required.\n3. Effect of 1999 NPCSC Interpretation: Treated the 1999 Interpretation's general reference to the 1996 Preparatory Committee Opinions (which had not been referred for interpretation under BL 158(3)) as non-binding dicta that could not displace the clear text of BL 24(2)(1).",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751609315
   },
@@ -1265,12 +1289,11 @@
     "citation": "(1999) 2 HKCFAR 300 • Court of Final Appeal",
     "year": 1999,
     "labels": [
-      "NPCSC Interpretation",
-      "Basic Law Art. 158",
-      "Right of Abode",
-      "Separation of Powers"
+      "Central-SAR: NPCSC Interpretations & Decisions",
+      "Case Group: Right of Abode Saga"
     ],
     "ratio": "Confirmed that the NPCSC’s power to interpret the Basic Law under Art. 158(1) is general, freestanding, and unqualified—not restricted to judicial references under Art. 158(3). An NPCSC interpretation is binding on HKSAR courts and dates back to July 1, 1997.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751599315
   },
@@ -1280,13 +1303,14 @@
     "citation": "(1999) 2 HKCFAR 4 • Court of Final Appeal",
     "year": 1999,
     "labels": [
-      "Judicial Review",
-      "Basic Law Art. 24",
-      "Basic Law Art. 158",
-      "Constitutional Jurisdiction",
-      "Right of Abode"
+      "Central-SAR: BL 158(3) Judicial Reference",
+      "Jurisdiction: Review of NPC/NPCSC & Annex III Acts",
+      "Interpretation: Purposive & Living Instrument",
+      "Interpretation: Generous Rights / Narrow Restrictions",
+      "Case Group: Right of Abode Saga"
     ],
-    "ratio": "Established that Hong Kong courts have the constitutional jurisdiction to review legislative acts of the HKSAR and acts of the NPC/NPCSC for consistency with the Basic Law, and to declare invalid any inconsistent provisions. Adopted a purposive approach to interpreting constitutional instruments.",
+    "ratio": "Established that Hong Kong courts have the constitutional jurisdiction to review legislative acts of the HKSAR and acts of the NPC/NPCSC for consistency with the Basic Law, and to declare invalid any inconsistent provisions. Adopted a purposive approach to interpreting constitutional instruments.\n\n[Constitutional Jurisdiction, Generous Interpretation & BL 158(3)]\n1. Constitutional duty: Enforcing and interpreting the Basic Law is a matter of constitutional obligation, not discretion; reversing David Ma, HKSAR courts have jurisdiction to examine whether acts of the NPC/NPCSC are consistent with the Basic Law (subsequently clarified in Ng Ka Ling (No 2)).\n2. Generous interpretation: Courts must adopt a purposive approach and give a generous interpretation to Chapter III fundamental rights guarantees (including the right of abode), while construing restrictions narrowly.\n3. BL 158(3) referral test ('Classification' and 'Necessity' conditions + 'Predominant Provision' test): The CFA has a duty to refer to the NPCSC only if (a) the provision in question is an excluded provision concerning CPG responsibilities or Central-HKSAR relations (classification condition), and (b) interpreting it is necessary to adjudicate the case (necessity condition). Where the predominant provision (BL 24) is within HKSAR autonomy, no referral is needed even if an excluded provision (BL 22(4)) is arguably relevant.\n4. Struck down the requirement that Mainland-born permanent residents obtain a One-Way Permit before exercising their right of abode in Hong Kong.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751589315
   },
@@ -1296,13 +1320,11 @@
     "citation": "[2021] 3 HKLRD 350 • Court of Appeal",
     "year": 2021,
     "labels": [
-      "National Security Law",
-      "NSL Art. 46",
-      "Right to Jury Trial",
-      "Judicial Review",
-      "Basic Law Art. 86"
+      "Right: Fair Trial & Jury (BL 86/87)",
+      "Context: National Security"
     ],
-    "ratio": "Upheld the Secretary for Justice's certificate under NSL Art. 46 directing that a National Security Law trial be conducted before a three-judge panel without a jury. Held that Basic Law Art. 86 preserves the principle of trial by jury only as previously practised in Hong Kong, conferring no absolute constitutional right to a jury trial, and NSL Art. 46 supersedes inconsistent local provisions.",
+    "ratio": "Upheld the Secretary for Justice's certificate under NSL Art. 46 directing that a National Security Law trial be conducted before a three-judge panel without a jury. Held that Basic Law Art. 86 preserves the principle of trial by jury only as previously practised in Hong Kong, conferring no absolute constitutional right to a jury trial, and NSL Art. 46 supersedes inconsistent local provisions.\n\n[[2021] HKCA 912]\n1. The Secretary for Justice issued a certificate under NSL 46(1) directing a non-jury CFI trial before three designated judges on grounds of juror/family personal safety and due administration of justice.\n2. Reading the NSL in light of its context and purpose, the SJ had valid grounds for issuing the certificate. In obiter, BL 86 confers no absolute right to a jury trial; even if such a right existed, the SJ's certificate is a prosecutorial decision protected under BL 63 from conventional judicial review absent dishonesty, bad faith, or exceptional circumstances.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751579315
   },
@@ -1312,12 +1334,12 @@
     "citation": "[2020] 4 HKLRD 382 • Court of First Instance",
     "year": 2020,
     "labels": [
-      "National Security Law",
-      "NSL Art. 42",
-      "Habeas Corpus",
-      "Bail"
+      "Right: Fair Trial & Jury (BL 86/87)",
+      "Right: Final Adjudication & Access to Court (BL 35/82)",
+      "Context: National Security"
     ],
-    "ratio": "Dismissed an application for habeas corpus challenging the refusal of bail under NSL Art. 42(2). Held that habeas corpus is inappropriate where detention is pursuant to a lawful order of a court of competent jurisdiction, and clarified that NSL Art. 42(2) introduces a stricter bail threshold without abolishing the court's judicial discretion or violating the presumption of innocence.",
+    "ratio": "Dismissed an application for habeas corpus challenging the refusal of bail under NSL Art. 42(2). Held that habeas corpus is inappropriate where detention is pursuant to a lawful order of a court of competent jurisdiction, and clarified that NSL Art. 42(2) introduces a stricter bail threshold without abolishing the court's judicial discretion or violating the presumption of innocence.\n\n[[2020] HKCFI 2133]\n1. Held that NSL 42(2) did not impose an absolute prohibition or presumption against bail (a reading subsequently reversed by the CFA in HKSAR v Lai Chee Ying [2021] HKCFA 3).\n2. Confirmed that designated national security judges under NSL 46 remain judicially independent.\n3. Held that the absence of an authentic English text of the NSL does not render the law inaccessible or unlawfully impair a defendant's right to choice of counsel under Basic Law Art. 35.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751569315
   },
@@ -1327,13 +1349,14 @@
     "citation": "[2026] HKCFI 4794 • Court of First Instance",
     "year": 2026,
     "labels": [
-      "National Security Law",
-      "NSL Art. 22",
-      "NSL Art. 23",
-      "PRC Constitution",
-      "Incitement to Subversion"
+      "Central-SAR: PRC Constitution Applicability",
+      "Proportionality: Ordre Public (Legitimate Aim)",
+      "Jurisdiction: Review of NPC/NPCSC & Annex III Acts",
+      "Interpretation: Generous Rights / Narrow Restrictions",
+      "Context: National Security"
     ],
-    "ratio": "Held that the PRC Constitution and the Basic Law jointly establish the constitutional order of the HKSAR, with the Preamble and Art. 1 of the PRC Constitution (leadership by the Communist Party of China as the core of the fundamental system) directly applicable. Advocating 'ending one-party dictatorship' by unconstitutional means constitutes 'other unlawful means' aimed at overthrowing or undermining the basic system under NSL Arts. 22 and 23.",
+    "ratio": "Held that the PRC Constitution and the Basic Law jointly establish the constitutional order of the HKSAR, with the Preamble and Art. 1 of the PRC Constitution (leadership by the Communist Party of China as the core of the fundamental system) directly applicable. Advocating 'ending one-party dictatorship' by unconstitutional means constitutes 'other unlawful means' aimed at overthrowing or undermining the basic system under NSL Arts. 22 and 23.\n\n[PRC Constitution Applicability & Ordre Public]\n1. Direct applicability: Because the HKSAR's constitutional system is not decided solely by the Basic Law, core provisions of the PRC Constitution concerning constitutional order, sovereignty, unity, and territorial integrity apply directly in Hong Kong without requiring local implementing legislation (with the Basic Law prevailing only where an individual PRC Constitutional provision conflicts with 'one country, two systems' or the Basic Law's high degree of autonomy).\n2. Breaching Art. 1 of the PRC Constitution by advocating ending CCP rule through means other than lawful constitutional amendment constituted 'unlawful means' under NSL 22, and the fundamental/basic system of the State established by the PRC Constitution and NSL 22 falls within 'public order (ordre public)'.\n3. Proportionality of NSL 22 and 23 did not arise because their constitutionality could not be challenged, though human rights, freedom, and the rule of law remain relevant interpretive values.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751559315
   },
@@ -1343,14 +1366,14 @@
     "citation": "[2021] 3 HKLRD 140 • Court of Appeal",
     "year": 2021,
     "labels": [
-      "Co-location Arrangement",
-      "Living Instrument",
-      "Basic Law Art. 18",
-      "Basic Law Art. 19",
-      "NPCSC Decision",
-      "Kwok Cheuk Kin Cases"
+      "Central-SAR: PRC Constitution Applicability",
+      "Central-SAR: NPCSC Interpretations & Decisions",
+      "Jurisdiction: Review of NPC/NPCSC & Annex III Acts",
+      "Interpretation: Purposive & Living Instrument",
+      "Case Group: Kwok Cheuk Kin Cases"
     ],
-    "ratio": "Upheld the constitutionality of the Guangzhou-Shenzhen-Hong Kong Express Rail Link (Co-location) Ordinance (Cap. 632). Approaching the Basic Law as a 'living instrument' guided by its purpose and context, establishing a Mainland Port Area at West Kowloon Station did not violate Basic Law Arts. 18 or 19 or diminish the HKSAR's high degree of autonomy, reinforced by the NPCSC's approving Decision.",
+    "ratio": "Upheld the constitutionality of the Guangzhou-Shenzhen-Hong Kong Express Rail Link (Co-location) Ordinance (Cap. 632). Approaching the Basic Law as a 'living instrument' guided by its purpose and context, establishing a Mainland Port Area at West Kowloon Station did not violate Basic Law Arts. 18 or 19 or diminish the HKSAR's high degree of autonomy, reinforced by the NPCSC's approving Decision.\n\n1. Purposive and living-instrument approach: HK should not stagnate but is allowed to develop outside what the drafters envisioned, though courts cannot give a meaning that the language cannot bear.\n2. OCTS is underpinned by one country, one constitutional order: Save and except that the socialist system and policies shall not be practised in Hong Kong, the PRC Constitution on the whole must apply to the HKSAR as an inalienable part of the PRC.\n3. Mechanisms to regulate the interface between the two systems:\n   (1) Decision by NPCSC: binding as a matter of Mainland law; [obiter] also should be binding as a matter of HK law, and in any case carries highly persuasive weight (for coherency, since the NPCSC holds ultimate interpretative power under BL 158, and any BL 158(3) referral would in all probability yield the same answer; goes beyond ordinary post-enactment extrinsic materials without abdicating the courts' constitutional duty).\n   (2) Return of a law by NPCSC under BL 17(3): [obiter] by not returning a law, the NPCSC must have confirmed that it is constitutional.\n   (3) Mechanism under Annex III: manifestation of the fact that the HKSAR is an inalienable part of the People's Republic of China.\n   (4) Interpretation by NPCSC under BL 158: either on its own motion or after referral.",
+    "reviewStatus": null,
     "isSample": false,
     "createdAt": 1795751549315
   },
@@ -1360,12 +1383,11 @@
     "citation": "(2011) 14 HKCFAR 754 • Court of Final Appeal",
     "year": 2011,
     "labels": [
-      "Freedom of Religion",
-      "Basic Law Art. 136",
-      "Basic Law Art. 141",
-      "Education Policy"
+      "Doctrine: Theme of Continuity",
+      "Interpretation: Purposive & Living Instrument"
     ],
-    "ratio": "Upheld the Education (Amendment) Ordinance 2004 introducing Incorporated Management Committees for aided schools. Basic Law Art. 136(1) preserves the continuity of the education system as a whole rather than freezing every element, and Art. 141(3) protects religious organizations' 'previous practice' only insofar as it involves the exercise of religious belief and activity.",
+    "ratio": "Upheld the Education (Amendment) Ordinance 2004 introducing Incorporated Management Committees for aided schools. Basic Law Art. 136(1) preserves the continuity of the education system as a whole and not to prevent changes to elements of the system, and read purposively Art. 141(3) protects religious organizations' 'previous practice' only insofar as it involves the exercise of religious belief and activity.\n\n[Theme of Continuity & Religious Freedom]\n1. BL 141(1) lays down the core constitutional right to freedom of religious belief, while the remaining subsections of Art. 141 are ancillary to and shore up that core right; policies lacking religious content do not engage those protections.",
+    "reviewStatus": "good",
     "isSample": false,
     "createdAt": 1795751539315
   },
@@ -1375,13 +1397,11 @@
     "citation": "[2005] 3 HKLRD 88 • Court of Final Appeal",
     "year": 2005,
     "labels": [
-      "Public Service",
-      "Basic Law Art. 100",
-      "Basic Law Art. 103",
-      "Purposive Interpretation",
-      "Continuity of Law"
+      "Doctrine: Theme of Continuity",
+      "Interpretation: Purposive & Living Instrument"
     ],
-    "ratio": "Held that legislation reducing civil service pay (to levels not below 1 July 1997) did not contravene Basic Law Art. 100. Both before and after 1 July 1997, the legislature possessed plenary power to alter public officers' contracts of service by statute, distinct from unilateral executive action. Omitting the Pay Trend Survey for two years did not abandon the system protected by Art. 103.",
+    "ratio": "Held that legislation reducing civil service pay (to levels not below 1 July 1997) did not contravene Basic Law Art. 100. Both before and after 1 July 1997, the legislature possessed plenary power to alter public officers' contracts of service by statute, distinct from unilateral executive action. Omitting the Pay Trend Survey for two years did not abandon the system protected by Art. 103. The question was whether the system was so 'materially changed' that it became another system.\n\n[Theme of Continuity]\n1. Civil service pay and conditions must not fall below pre-1 July 1997 levels under BL 100.\n2. The Pay Trend Survey was only one element of the public service system; the constitutional test under BL 103 is whether the system continues or has been so materially changed that it becomes another system.",
+    "reviewStatus": "again",
     "isSample": false,
     "createdAt": 1795751529315
   },
@@ -1391,16 +1411,17 @@
     "citation": "[1997] HKLRD 761 • Court of Appeal",
     "year": 1997,
     "labels": [
-      "Continuity of Law",
-      "Basic Law Art. 8",
-      "Basic Law Art. 19",
-      "Basic Law Art. 160"
+      "Jurisdiction: Review of NPC/NPCSC & Annex III Acts",
+      "Doctrine: Theme of Continuity",
+      "Interpretation: Purposive & Living Instrument"
     ],
-    "ratio": "Held that the common law survived the 1 July 1997 resumption of sovereignty automatically under Basic Law Arts. 8 and 160 without requiring a positive act of adoption. Further held that HKSAR regional courts had no jurisdiction to query the validity of acts of the sovereign (NPC/NPCSC), including the establishment of the Provisional Legislative Council.",
+    "ratio": "Held that the common law survived the 1 July 1997 resumption of sovereignty automatically under Basic Law Arts. 8 and 160 without requiring a positive act of adoption. Further held that HKSAR regional courts had no jurisdiction to query the validity of acts of the sovereign (NPC/NPCSC) only the existence of such powers, including the establishment of the Provisional Legislative Council.\n\n[Nature of the Basic Law & Continuity]\n1. Nature of the Basic Law: Not only the brainchild of an international treaty (the Joint Declaration), but also a national law of the PRC and the constitution of the HKSAR—possessing international, domestic, and constitutional dimensions aimed at ensuring continuity, stability, and prosperity.\n2. Upheld the legality of the Preparatory Committee's establishment and election of the Provisional Legislative Council, holding that HKSAR courts may examine the existence—but not the validity or underlying reasons—of acts of the sovereign or its delegate.",
+    "reviewStatus": "good",
     "isSample": false,
     "createdAt": 1795751519315
   }
-]</script>
+]
+</script>
 
     <script>
         // ==========================================
