@@ -188,6 +188,175 @@
         [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
             background: #64748b;
         }
+
+        @media (max-width: 640px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            #appShell header {
+                position: sticky;
+            }
+
+            #appShell header > div {
+                min-height: 0;
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+            }
+
+            #appShell header [aria-label="LLAW2001 Case Bank home"] h1 {
+                max-width: 70vw;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            #appShell header [aria-label="LLAW2001 Case Bank home"] {
+                flex-basis: 100%;
+            }
+
+            #appShell header [class*="w-full"][class*="items-center"] {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding: 0.125rem 0 0.25rem;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            #appShell header [class*="w-full"][class*="items-center"]::-webkit-scrollbar {
+                display: none;
+            }
+
+            #appShell header [class*="w-full"][class*="items-center"] > button {
+                min-width: 44px;
+                min-height: 44px;
+                flex: 0 0 auto;
+                justify-content: center;
+            }
+
+            #caseBankPage {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+
+            #caseBankPage aside {
+                width: 100%;
+            }
+
+            #examCountdown {
+                gap: 0.375rem;
+            }
+
+            #examCountdown > div {
+                min-width: 0;
+            }
+
+            #examCountdown span.font-serif {
+                font-size: 1.25rem;
+            }
+
+            #activeFilterBanner,
+            #studyModeBanner {
+                align-items: flex-start;
+            }
+
+            #casesContainer article {
+                padding: 1rem;
+            }
+
+            #casesContainer article [title="Edit Case & Labels"],
+            #casesContainer article [title="Delete Case"] {
+                min-width: 44px;
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #flashcardPage {
+                padding: 1.25rem 0.75rem 2rem;
+            }
+
+            #flashcardContainer article > button {
+                padding: 1.25rem 1rem;
+            }
+
+            #flashcardContainer article [onclick^="rateCurrentCase"] {
+                min-height: 44px;
+            }
+
+            #caseModal,
+            #confirmModal {
+                align-items: flex-end;
+                padding: 0;
+            }
+
+            #caseModal > div,
+            #confirmModal > div {
+                width: 100%;
+                max-height: calc(100dvh - 1rem);
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+                border-left: 0;
+                border-right: 0;
+            }
+
+            #caseModal > div {
+                overflow-y: auto;
+                margin: 0;
+            }
+
+            #caseModal form {
+                padding: 1rem;
+            }
+
+            #caseModal form input,
+            #caseModal form textarea,
+            #caseModal form button {
+                min-height: 44px;
+            }
+
+            #tagInput {
+                width: 100%;
+            }
+
+            #caseModal form [class*="border-t"] {
+                position: sticky;
+                bottom: -1rem;
+                background: inherit;
+                padding-bottom: 0.5rem;
+            }
+
+            #toastNotification {
+                left: 0.75rem;
+                right: 0.75rem;
+                bottom: 0.75rem;
+            }
+
+            #toastNotification > div {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 380px) {
+            #appShell header [aria-label="LLAW2001 Case Bank home"] h1 {
+                font-size: 1rem;
+            }
+
+            #examCountdown span.font-serif {
+                font-size: 1.125rem;
+            }
+
+            #activeFilterBanner,
+            #studyModeBanner {
+                flex-direction: column;
+            }
+
+            #flashcardContainer article [onclick^="rateCurrentCase"] {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+        }
     </style>
 </head>
 <body class="bg-paper text-ink font-sans antialiased min-h-screen flex flex-col">
