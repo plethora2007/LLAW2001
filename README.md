@@ -1,6 +1,6 @@
-# LLAW2001 Case Bank
+# LLAW2001 Required Cases
 
-Version 3.4 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
+Version 3.9 of a mobile-friendly study app for the LLAW2001 required cases. The app is a static, single-page HTML site and is published with GitHub Pages:
 
 **Live site:** https://plethora2007.github.io/LLAW2001/
 
@@ -11,13 +11,13 @@ Version 3.4 of a mobile-friendly study app for the LLAW2001 required cases. The 
 - Sign in with Google through Supabase OAuth.
 - Sign in with a passkey after registering one while signed in.
 - Maintain a private case bank with search, sorting, labels, and review ratings.
+- Preserve paragraph breaks in case holding summaries in the case bank and flashcards.
 - Study with random flashcards in Case → Holding or reverse Name the Case mode, with active-recall reveal, tag filters, and rating filters.
 - Import and export case data as JSON.
 - Share messages with other signed-in users on the message board.
 - Read the app's Terms and Conditions and Disclaimer from the footer.
 - Responsive layouts for phones and desktop screens.
 - Follow the device's light or dark appearance by default, with a persistent manual theme toggle.
-- Countdown to exam date.
 
 ## Run and deploy
 
@@ -153,6 +153,31 @@ create policy messages_select_authenticated on public.messages
 drop policy if exists messages_insert_own on public.messages;
 create policy messages_insert_own on public.messages
     for insert to authenticated with check (auth.uid() = user_id);
+
+create table if not exists public.message_likes (
+    message_id uuid not null references public.messages(id) on delete cascade,
+    user_id uuid not null references auth.users(id) on delete cascade,
+    created_at timestamptz not null default now(),
+    primary key (message_id, user_id)
+);
+
+create index if not exists message_likes_message_id_idx
+    on public.message_likes (message_id);
+
+alter table public.message_likes enable row level security;
+grant select, insert, delete on public.message_likes to authenticated;
+
+drop policy if exists message_likes_select_authenticated on public.message_likes;
+create policy message_likes_select_authenticated on public.message_likes
+    for select to authenticated using (true);
+
+drop policy if exists message_likes_insert_own on public.message_likes;
+create policy message_likes_insert_own on public.message_likes
+    for insert to authenticated with check (auth.uid() = user_id);
+
+drop policy if exists message_likes_delete_own on public.message_likes;
+create policy message_likes_delete_own on public.message_likes
+    for delete to authenticated using (auth.uid() = user_id);
 ```
 
-The message board shows the 50 newest messages. Signed-in users can read all posts and insert messages as themselves; the browser client does not expose edit or delete actions for posts.
+The message board shows the 50 newest messages. Signed-in users can read all posts, insert messages as themselves, and like or unlike messages once each. The browser client does not expose edit or delete actions for posts.
