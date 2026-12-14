@@ -2964,9 +2964,7 @@
                             ${c.ratio ? `
                                 <div onclick="toggleCardReveal('${c.id}')"
                                      class="p-3.5 rounded-lg bg-slate-50/90 border border-slate-200/70 text-sm text-slate-700 leading-relaxed ${isBlurred ? 'cursor-pointer hover:bg-slate-100/80' : ''}">
-                                    <div class="whitespace-pre-wrap ${isBlurred ? 'flashcard-blur' : 'flashcard-revealed'}">
-                                        ${escapeHtml(c.ratio)}
-                                    </div>
+                                    <div class="whitespace-pre-wrap ${isBlurred ? 'flashcard-blur' : 'flashcard-revealed'}">${escapeHtml(c.ratio)}</div>
                                     ${isBlurred ? `
                                         <div class="absolute inset-0 flex items-center justify-center">
                                             <span class="px-3 py-1.5 rounded-full bg-navy-900/90 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5">
